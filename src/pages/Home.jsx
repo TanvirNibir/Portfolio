@@ -66,7 +66,7 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.15 }}
           >
             <span className="portraitRing" />
-            <img src="/images/about/Home.jpeg" width="1600" height="1009" alt="Tanvir standing by a lake" />
+            <img src="/images/about/portrait.webp" width="800" height="800" alt="Tanvir standing by a lake" />
             <div className="orbit" aria-hidden="true">
               {orbit.map((tech, i) => (
                 <span key={tech} style={{ '--i': i }}>

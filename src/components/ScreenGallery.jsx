@@ -6,7 +6,15 @@ const src = (file) => `/images/projects/${file}`
 
 function Media({ screen, still }) {
   if (!screen.video) {
-    return <img src={src(screen.image)} width={screen.width} height={screen.height} alt={screen.alt} />
+    return (
+      <img
+        src={src(screen.image)}
+        width={screen.width}
+        height={screen.height}
+        alt={screen.alt}
+        loading="lazy"
+      />
+    )
   }
   return (
     <video

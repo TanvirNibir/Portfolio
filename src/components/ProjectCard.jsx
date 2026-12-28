@@ -1,4 +1,5 @@
-import { BookOpen, Check, Github } from 'lucide-react'
+import { ArrowRight, BookOpen, Check, Github } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import GlassCard from './GlassCard'
 import PacketDemo from './PacketDemo'
 import ScreenGallery from './ScreenGallery'
@@ -34,6 +35,11 @@ export default function ProjectCard({ project }) {
           ))}
         </ul>
         <p className="projectLinks">
+          {project.caseStudy && (
+            <Link to={project.caseStudy}>
+              Read the case study <ArrowRight size={18} />
+            </Link>
+          )}
           <a href={project.code} target="_blank" rel="noopener noreferrer">
             <Github size={18} /> View code<span className="srOnly"> for {project.name}</span>
           </a>

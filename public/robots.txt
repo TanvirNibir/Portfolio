@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-pied-xi-xl1k3y25ca.vercel.app/sitemap.xml

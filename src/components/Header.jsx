@@ -25,7 +25,7 @@ export default function Header() {
         </Link>
         <nav className="nav" aria-label="Main">
           {navItems.map(({ name, path }) => (
-            <NavLink key={path} to={path} end className="navLink">
+            <NavLink key={path} to={path} end={path === '/'} className="navLink">
               {({ isActive }) => (
                 <>
                   {isActive && (
@@ -62,7 +62,7 @@ export default function Header() {
             transition={{ duration: 0.2 }}
           >
             {navItems.map(({ name, path }) => (
-              <NavLink key={path} to={path} end onClick={() => setOpen(false)}>
+              <NavLink key={path} to={path} end={path === '/'} onClick={() => setOpen(false)}>
                 {name}
               </NavLink>
             ))}

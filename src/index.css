@@ -433,7 +433,6 @@ button {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  object-position: 47% 50%;
 }
 
 .portraitRing {
@@ -1300,5 +1299,104 @@ button {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Case study */
+.study {
+  max-width: 62rem;
+}
+
+.studyIntro {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.studyLead {
+  max-width: 44rem;
+  color: var(--ink);
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--lilac);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: var(--ink);
+}
+
+.studyVideo {
+  margin-top: 3rem;
+}
+
+.studyVideo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(182, 156, 255, 0.35);
+  border-radius: 1rem;
+  box-shadow: 0 30px 80px -30px rgba(124, 58, 237, 0.7);
+}
+
+.studyVideo p {
+  margin-top: 0.9rem;
+}
+
+.studySection {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(4rem, 8vw, 6rem);
+}
+
+.prose {
+  display: grid;
+  gap: 1rem;
+  max-width: 44rem;
+}
+
+.decisionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.decision {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1.75rem;
+}
+
+.attacks {
+  padding: 0.5rem 1.75rem;
+}
+
+.attacks dl > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 2rem;
+  padding-block: 1.1rem;
+}
+
+.attacks dl > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.attacks dd {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (max-width: 48rem) {
+  .decisionGrid,
+  .attacks dl > div {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -36,6 +36,7 @@ export const projects = [
     ],
     tech: ['React', 'Flask', 'MongoDB', 'Google Gemini', 'Docker'],
     code: 'https://github.com/TanvirNibir/MetroEval',
+    caseStudy: '/projects/metroeval',
     screens: [
       {
         label: 'Feedback',

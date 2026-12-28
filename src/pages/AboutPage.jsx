@@ -43,9 +43,9 @@ export default function AboutPage() {
         </Reveal>
         <Reveal delay={0.15} className="aboutPhoto">
           <img
-            src="/images/about/about.jpeg"
-            width="1284"
-            height="1540"
+            src="/images/about/winter.webp"
+            width="840"
+            height="1007"
             alt="Tanvir on a snowy square under street lights"
           />
         </Reveal>
