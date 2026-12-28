@@ -422,7 +422,7 @@ button {
 .portrait {
   position: relative;
   justify-self: center;
-  width: min(100%, 23rem);
+  width: min(100% - 5rem, 23rem);
   aspect-ratio: 1;
 }
 
