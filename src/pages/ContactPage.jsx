@@ -3,19 +3,21 @@ import { CheckCircle, Mail, Send } from 'lucide-react'
 import GlassCard from '@/components/GlassCard'
 import Reveal from '@/components/Reveal'
 import { profile } from '@/data/profile'
-import { sendMessage } from '@/lib/sendMessage'
-
-const mailtoLink = ({ name, message }) =>
-  `mailto:${profile.email}?subject=${encodeURIComponent(`Message from ${name}`)}&body=${encodeURIComponent(message)}`
+import { canSend, mailtoLink, sendMessage } from '@/lib/sendMessage'
 
 export default function ContactPage() {
-  const [status, setStatus] = useState('idle') // idle, sending, sent or failed
+  const [status, setStatus] = useState('idle') // idle, sending, sent, failed or handedOver
   const [draft, setDraft] = useState(null)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     const fields = Object.fromEntries(new FormData(e.currentTarget))
     setDraft(fields)
+    if (!canSend) {
+      window.location.href = mailtoLink(fields)
+      setStatus('handedOver')
+      return
+    }
     setStatus('sending')
     try {
       await sendMessage(fields)
@@ -58,27 +60,29 @@ export default function ContactPage() {
                 Your name
                 <input type="text" name="name" autoComplete="name" required />
               </label>
-              <label>
-                Your email
-                <input type="email" name="email" autoComplete="email" required />
-              </label>
+              {canSend && (
+                <label>
+                  Your email
+                  <input type="email" name="email" autoComplete="email" required />
+                </label>
+              )}
               <label>
                 Message
                 <textarea name="message" rows={6} required />
               </label>
-              <input className="trap" type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+              <input className="trap" type="text" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" />
               <button type="submit" className="button buttonPrimary" disabled={status === 'sending'}>
-                <Send size={18} /> {status === 'sending' ? 'Sending…' : 'Send message'}
+                <Send size={18} /> {status === 'sending' ? 'Sending…' : canSend ? 'Send message' : 'Open in email app'}
               </button>
               <p className="formNote" role="status">
-                {status === 'failed' ? (
+                {status === 'failed' && (
                   <>
                     The message didn't go through. Try again, or{' '}
                     <a href={mailtoLink(draft)}>send it from your email app</a>.
                   </>
-                ) : (
-                  'Delivered to my inbox by FormSubmit.'
                 )}
+                {status === 'handedOver' &&
+                  `Send the message from your email app. If nothing opened, write to ${profile.email}.`}
               </p>
             </form>
           )}

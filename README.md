@@ -14,7 +14,7 @@ Portfolio of Tanvir Nibir, built with React and Vite. Black and violet, with gla
 - Skills linked to the projects that use them
 - Screen gallery for every project, with click to enlarge
 - WeClean screens side by side on Android and iOS
-- Contact form that sends to your inbox through FormSubmit
+- Contact form that sends to your inbox through Web3Forms
 - Respects the reduced-motion setting
 
 ## 🚀 Getting Started
@@ -63,7 +63,7 @@ npm run preview
 - **Projects**: `src/data/projects.js`
 - **Skills**: `src/data/skills.js`
 - **Email, social links, credits and grade**: `src/data/profile.js`
-- **Contact form**: sends to the email in `profile.js`. The first message from a new domain triggers a FormSubmit activation email; click its link once.
+- **Contact form**: put a free [Web3Forms](https://web3forms.com) access key in `formKey` in `src/data/profile.js`. Without one, the form opens the visitor's email app.
 - **Bio**: `src/pages/AboutPage.jsx`
 - **Colours and layout**: `src/index.css`
 
