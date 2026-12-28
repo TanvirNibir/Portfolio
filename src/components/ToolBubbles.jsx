@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { tools } from '@/data/skills'
+import { animateInView } from '@/lib/animateInView'
 
-/** Bubbles that drift, bump into each other and move out of the cursor's way. */
+/** Bubbles that drift, bump into each other and move out of the way of the cursor or finger. */
 export default function ToolBubbles() {
   const boxRef = useRef(null)
 
@@ -12,8 +13,6 @@ export default function ToolBubbles() {
     const pointer = { x: -999, y: -999 }
     let width = 0
     let height = 0
-    let frame = 0
-    let visible = false
     let bubbles = []
 
     const place = () => {
@@ -90,12 +89,6 @@ export default function ToolBubbles() {
       for (const b of bubbles) b.node.style.transform = `translate(${b.x - b.r}px, ${b.y - b.r}px)`
     }
 
-    const loop = () => {
-      step()
-      paint()
-      frame = visible ? requestAnimationFrame(loop) : 0
-    }
-
     const move = (e) => {
       const rect = box.getBoundingClientRect()
       pointer.x = e.clientX - rect.left
@@ -108,21 +101,24 @@ export default function ToolBubbles() {
 
     const sizeWatcher = new ResizeObserver(place)
     sizeWatcher.observe(box)
-    const viewWatcher = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      if (visible && !frame && !still) frame = requestAnimationFrame(loop)
-    })
-    viewWatcher.observe(box)
+    const stop = still
+      ? undefined
+      : animateInView(box, () => {
+          step()
+          paint()
+        })
+    box.addEventListener('pointerdown', move)
     box.addEventListener('pointermove', move)
     box.addEventListener('pointerleave', leave)
+    box.addEventListener('pointercancel', leave)
 
     return () => {
-      visible = false
-      cancelAnimationFrame(frame)
+      stop?.()
       sizeWatcher.disconnect()
-      viewWatcher.disconnect()
+      box.removeEventListener('pointerdown', move)
       box.removeEventListener('pointermove', move)
       box.removeEventListener('pointerleave', leave)
+      box.removeEventListener('pointercancel', leave)
     }
   }, [])
 

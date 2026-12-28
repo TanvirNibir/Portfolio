@@ -1,23 +1,31 @@
 import { useEffect, useRef } from 'react'
+import { animateInView } from '@/lib/animateInView'
 
 const LINES = 34
 
-/** Hero backdrop: sound waves that swell towards the cursor. */
+/**
+ * Hero backdrop: sound waves that swell towards the cursor. On touch screens the swell wanders by itself,
+ * and with reduced motion the waves only drift slowly.
+ */
 export default function SoundWaves() {
   const ref = useRef(null)
 
   useEffect(() => {
     const canvas = ref.current
     const ctx = canvas.getContext('2d')
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const hasCursor = window.matchMedia('(hover: hover)').matches
+    const speed = calm ? 0.3 : 1
     const pointer = { x: 0.62, y: 0.5, tx: 0.62, ty: 0.5 }
     let width = 0
     let height = 0
-    let frame = 0
-    let visible = true
 
     const draw = (ms) => {
-      const t = ms / 1000
+      const t = (ms / 1000) * speed
+      if (!hasCursor && !calm) {
+        pointer.tx = 0.5 + 0.4 * Math.sin(t * 0.45)
+        pointer.ty = 0.5 + 0.3 * Math.sin(t * 0.7)
+      }
       pointer.x += (pointer.tx - pointer.x) * 0.05
       pointer.y += (pointer.ty - pointer.y) * 0.05
       ctx.clearRect(0, 0, width, height)
@@ -44,11 +52,6 @@ export default function SoundWaves() {
       }
     }
 
-    const loop = (ms) => {
-      draw(ms)
-      frame = visible ? requestAnimationFrame(loop) : 0
-    }
-
     const resize = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 2)
       width = canvas.clientWidth
@@ -56,7 +59,6 @@ export default function SoundWaves() {
       canvas.width = width * ratio
       canvas.height = height * ratio
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
-      if (still) draw(4000)
     }
 
     const move = (e) => {
@@ -67,18 +69,12 @@ export default function SoundWaves() {
 
     const sizeWatcher = new ResizeObserver(resize)
     sizeWatcher.observe(canvas)
-    const viewWatcher = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      if (visible && !frame && !still) frame = requestAnimationFrame(loop)
-    })
-    viewWatcher.observe(canvas)
-    if (!still) window.addEventListener('pointermove', move)
+    const stop = animateInView(canvas, draw)
+    if (hasCursor && !calm) window.addEventListener('pointermove', move)
 
     return () => {
-      visible = false
-      cancelAnimationFrame(frame)
+      stop()
       sizeWatcher.disconnect()
-      viewWatcher.disconnect()
       window.removeEventListener('pointermove', move)
     }
   }, [])

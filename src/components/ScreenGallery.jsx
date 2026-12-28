@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react'
-import { useReducedMotion } from 'framer-motion'
 import { Maximize2, X } from 'lucide-react'
+import LoopingVideo from './LoopingVideo'
 
 const src = (file) => `/images/projects/${file}`
 
-function Media({ screen, still }) {
+function Media({ screen }) {
   if (!screen.video) {
     return (
       <img
@@ -17,17 +17,12 @@ function Media({ screen, still }) {
     )
   }
   return (
-    <video
+    <LoopingVideo
       src={src(screen.video)}
       poster={src(screen.image)}
       width={screen.width}
       height={screen.height}
       aria-label={screen.alt}
-      autoPlay={!still}
-      controls={still}
-      loop
-      muted
-      playsInline
     />
   )
 }
@@ -37,7 +32,6 @@ export default function ScreenGallery({ screens, name }) {
   const [screen, setScreen] = useState(screens[0])
   const [enlarged, setEnlarged] = useState(false)
   const dialog = useRef(null)
-  const still = useReducedMotion()
 
   const open = () => {
     setEnlarged(true)
@@ -56,7 +50,7 @@ export default function ScreenGallery({ screens, name }) {
         </div>
       )}
       <button type="button" className="browserFrame" onClick={open} aria-label={`Enlarge: ${screen.alt}`}>
-        <Media key={screen.label} screen={screen} still={still} />
+        <Media key={screen.label} screen={screen} />
         <Maximize2 className="enlargeIcon" size={18} aria-hidden="true" />
       </button>
       <p className="galleryCaption" aria-live="polite">
@@ -72,7 +66,7 @@ export default function ScreenGallery({ screens, name }) {
         <button type="button" className="lightboxClose" aria-label="Close">
           <X size={22} />
         </button>
-        {enlarged && <Media screen={screen} still={still} />}
+        {enlarged && <Media screen={screen} />}
       </dialog>
     </div>
   )

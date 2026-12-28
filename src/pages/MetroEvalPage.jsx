@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
-import { useReducedMotion } from 'framer-motion'
 import { ArrowLeft, Github } from 'lucide-react'
 import GlassCard from '@/components/GlassCard'
+import LoopingVideo from '@/components/LoopingVideo'
 import Reveal from '@/components/Reveal'
 
 const decisions = [
@@ -30,8 +30,6 @@ const attacks = [
 ]
 
 export default function MetroEvalPage() {
-  const still = useReducedMotion()
-
   return (
     <article className="wrap page study">
       <Reveal className="studyIntro">
@@ -60,17 +58,13 @@ export default function MetroEvalPage() {
       </Reveal>
 
       <Reveal className="studyVideo">
-        <video
+        <LoopingVideo
           src="/images/projects/metroeval-demo.mp4"
           poster="/images/projects/metroeval-feedback.webp"
           width="1280"
           height="800"
           aria-label="Recording of MetroEval: feedback, bug hunt, the oral check and the teacher’s early warning"
-          autoPlay={!still}
           controls
-          loop
-          muted
-          playsInline
         />
         <p>38 seconds of the real app: feedback, bug hunt, the oral check, then the teacher’s warning.</p>
       </Reveal>

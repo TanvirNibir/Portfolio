@@ -1,16 +1,13 @@
 import { useEffect, useState } from 'react'
-import { useReducedMotion } from 'framer-motion'
 
 const roles = ['Android apps', 'cross-platform Kotlin apps', 'full-stack web apps', 'AI-powered tools']
 
 export default function RoleTyper() {
-  const still = useReducedMotion()
   const [index, setIndex] = useState(0)
   const [length, setLength] = useState(roles[0].length)
   const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
-    if (still) return undefined
     const role = roles[index]
     let delay = deleting ? 35 : 75
     if (!deleting && length === role.length) delay = 1900
@@ -22,7 +19,7 @@ export default function RoleTyper() {
       } else setLength(length + (deleting ? -1 : 1))
     }, delay)
     return () => clearTimeout(timer)
-  }, [still, index, length, deleting])
+  }, [index, length, deleting])
 
   return (
     <p className="role">
