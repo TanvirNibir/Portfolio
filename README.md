@@ -65,6 +65,7 @@ npm run preview
 - **Email, social links, credits and grade**: `src/data/profile.js`
 - **Contact form**: put a free [Web3Forms](https://web3forms.com) access key in `formKey` in `src/data/profile.js`. Without one, the form opens the visitor's email app.
 - **Page titles, descriptions, link previews and site address**: `src/data/pages.js` (preview image: `public/preview.jpg`)
+- **CV**: replace `public/cv/Tanvir-Nibir-CV.pdf`, keeping the file name
 - **Bio**: `src/pages/AboutPage.jsx`
 - **Colours and layout**: `src/index.css`
 

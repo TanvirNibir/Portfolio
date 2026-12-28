@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Mail } from 'lucide-react'
+import { FileText, Mail } from 'lucide-react'
 import CountUp from '@/components/CountUp'
 import GlassCard from '@/components/GlassCard'
 import Reveal from '@/components/Reveal'
@@ -27,6 +27,11 @@ export default function AboutPage() {
             strong team.
           </p>
           <ul className="socials">
+            <li>
+              <a className="button buttonPrimary" href={profile.cv} target="_blank" rel="noopener noreferrer">
+                <FileText size={18} /> View my CV
+              </a>
+            </li>
             {profile.links.map(({ icon: Icon, label, href }) => (
               <li key={label}>
                 <a className="button" href={href} target="_blank" rel="noopener noreferrer">

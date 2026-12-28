@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, Award, Code, FolderKanban, Github, GraduationCap, Linkedin, Mail } from 'lucide-react'
+import { ArrowRight, Award, Code, FileText, FolderKanban, Github, GraduationCap, Linkedin } from 'lucide-react'
 import CountUp from '@/components/CountUp'
 import GlassCard from '@/components/GlassCard'
 import ProjectCard from '@/components/ProjectCard'
@@ -43,6 +43,9 @@ export default function Home() {
               <Link to="/projects" className="button buttonPrimary">
                 View my work <ArrowRight size={18} />
               </Link>
+              <a className="button" href={profile.cv} target="_blank" rel="noopener noreferrer">
+                <FileText size={18} /> CV
+              </a>
               <a className="button" href={profile.github} target="_blank" rel="noopener noreferrer">
                 <Github size={18} /> GitHub
               </a>
@@ -53,9 +56,6 @@ export default function Home() {
                 rel="noopener noreferrer"
               >
                 <Linkedin size={18} /> LinkedIn
-              </a>
-              <a className="button" href={`mailto:${profile.email}`}>
-                <Mail size={18} /> Email
               </a>
             </div>
           </motion.div>

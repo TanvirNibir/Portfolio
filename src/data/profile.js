@@ -3,6 +3,7 @@ import { Github, Instagram, Linkedin, Twitter } from 'lucide-react'
 export const profile = {
   name: 'Tanvir Nibir',
   email: 'tanvir.nibir@metropolia.fi',
+  cv: '/cv/Tanvir-Nibir-CV.pdf',
   // Web3Forms access key for the contact form. It is public by design; get one at web3forms.com.
   formKey: '26564105-eb23-4351-87b5-ad2221a12202',
   github: 'https://github.com/TanvirNibir',
