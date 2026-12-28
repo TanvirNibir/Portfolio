@@ -1,6 +1,6 @@
 # Portfolio Website
 
-A modern, professional portfolio website built with React, Vite, and custom CSS. Features a sleek black and violet theme with smooth animations and responsive design.
+Portfolio of Tanvir Nibir, built with React and Vite. Black and violet, with glass cards and motion.
 
 ## 🌐 Live Demo
 
@@ -8,13 +8,14 @@ A modern, professional portfolio website built with React, Vite, and custom CSS.
 
 ## ✨ Features
 
-- 🎨 Modern and professional UI with black and violet theme
-- 📱 Fully responsive layout for all devices
-- ⚡ Fast performance with Vite
-- 🎭 Smooth animations with Framer Motion
-- 🧭 Multi-page navigation with React Router
-- 🎯 Glassmorphism effects and modern design patterns
-- 📧 Contact form with email integration
+- Animated sound-wave hero that follows the cursor
+- Interactive OpenSound demo that builds real Sony headphone packets
+- Tool bubbles that drift, collide and move away from the cursor
+- Skills linked to the projects that use them
+- Screen gallery for every project, with click to enlarge
+- WeClean screens side by side on Android and iOS
+- Contact form that sends to your inbox through FormSubmit
+- Respects the reduced-motion setting
 
 ## 🚀 Getting Started
 
@@ -59,79 +60,35 @@ npm run preview
 
 ## 🎨 Customization
 
-### Update Personal Information
-
-1. **Header & Footer**: Edit `src/components/Header.jsx` and `src/components/Footer.jsx`
-2. **Hero Section**: Update `src/components/sections/Hero.jsx` with your name and tagline
-3. **About Section**: Modify `src/components/sections/About.jsx` with your bio and education
-4. **Skills**: Update skills in `src/components/sections/Skills.jsx`
-5. **Projects**: Add your projects in `src/components/sections/Projects.jsx`
-6. **Contact**: Update email and social links in `src/components/sections/Contact.jsx` and `src/components/Footer.jsx`
-
-### Styling
-
-The project uses component-specific CSS files located in `src/styles/`. Each component has its own CSS file for easy customization:
-- `Header.css` - Navigation styling
-- `Hero.css` - Hero section styling
-- `About.css` - About section styling
-- `Skills.css` - Skills section styling
-- `Projects.css` - Projects section styling
-- `Contact.css` - Contact form styling
+- **Projects**: `src/data/projects.js`
+- **Skills**: `src/data/skills.js`
+- **Email, social links, credits and grade**: `src/data/profile.js`
+- **Contact form**: sends to the email in `profile.js`. The first message from a new domain triggers a FormSubmit activation email; click its link once.
+- **Bio**: `src/pages/AboutPage.jsx`
+- **Colours and layout**: `src/index.css`
 
 ## 📁 Project Structure
 
 ```
-├── public/
-│   └── images/
-│       ├── about/
-│       └── projects/
+├── public/images/     Photos and project screenshots
 ├── src/
-│   ├── components/
-│   │   ├── sections/
-│   │   │   ├── Hero.jsx
-│   │   │   ├── About.jsx
-│   │   │   ├── Skills.jsx
-│   │   │   ├── Projects.jsx
-│   │   │   ├── Contact.jsx
-│   │   │   ├── IntroSection.jsx
-│   │   │   ├── QuickStats.jsx
-│   │   │   ├── FeaturedProjects.jsx
-│   │   │   └── Tools.jsx
-│   │   ├── Header.jsx
-│   │   ├── Footer.jsx
-│   │   └── ScrollToTop.jsx
-│   ├── pages/
-│   │   ├── Home.jsx
-│   │   ├── AboutPage.jsx
-│   │   ├── SkillsPage.jsx
-│   │   ├── ProjectsPage.jsx
-│   │   ├── ContactPage.jsx
-│   │   └── NotFound.jsx
-│   ├── styles/
-│   │   ├── Header.css
-│   │   ├── Hero.css
-│   │   ├── About.css
-│   │   ├── Skills.css
-│   │   ├── Projects.css
-│   │   ├── Contact.css
-│   │   └── ...
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
+│   ├── components/    Header, footer, cards, animations, packet demo
+│   ├── data/          Projects, skills and profile content
+│   ├── lib/           OpenSound packet encoder
+│   ├── pages/         One file per route
+│   └── index.css      All styles
 ├── index.html
-├── package.json
 ├── vite.config.js
 └── vercel.json
 ```
 
 ## 🛠️ Technologies Used
 
-- **React 18** - UI library
-- **Vite** - Build tool and dev server
-- **React Router DOM** - Client-side routing
-- **Framer Motion** - Animation library
-- **Lucide React** - Icon library
-- **Custom CSS** - Component-specific styling with glassmorphism effects
+- **React 18**
+- **Vite**
+- **React Router**
+- **Framer Motion** and **Lucide**
+- **Sora** and **Manrope**, self-hosted through Fontsource
 
 ## 📦 Deployment
 

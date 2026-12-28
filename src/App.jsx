@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { MotionConfig } from 'framer-motion'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import ScrollToTop from '@/components/ScrollToTop'
@@ -9,13 +10,16 @@ import ProjectsPage from '@/pages/ProjectsPage'
 import ContactPage from '@/pages/ContactPage'
 import NotFound from '@/pages/NotFound'
 
-function App() {
+export default function App() {
   return (
-    <Router>
-      <ScrollToTop />
-      <div style={{ minHeight: '100vh', backgroundColor: '#0a0a0a' }}>
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <ScrollToTop />
+        <a href="#main" className="skipLink">
+          Skip to content
+        </a>
         <Header />
-        <main>
+        <main id="main">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<AboutPage />} />
@@ -26,10 +30,7 @@ function App() {
           </Routes>
         </main>
         <Footer />
-      </div>
-    </Router>
+      </Router>
+    </MotionConfig>
   )
 }
-
-export default App
-
