@@ -21,20 +21,20 @@ export default function Hero() {
     <section className="hero" ref={ref} onPointerMove={look}>
       <Aurora horizon={0.3} />
       <Stars />
-      <h1 className="heroName">
-        <span>Tanvir</span> <span>Nibir</span>
-      </h1>
       <Treeline mirrored />
-      <div className="heroPerson">
-        <img
-          src="/images/about/tanvir.webp"
-          width="622"
-          height="959"
-          alt="Tanvir, wearing glasses and a dark long-sleeved shirt"
-          fetchpriority="high"
-        />
-      </div>
-      <div className="wrap heroFoot">
+      <div className="wrap heroInner">
+        <h1 className="heroName">
+          <span>Tanvir</span> <span>Nibir</span>
+        </h1>
+        <div className="heroPhoto">
+          <img
+            src="/images/about/lake.webp"
+            width="560"
+            height="769"
+            alt="Tanvir by a lake in Finland"
+            fetchpriority="high"
+          />
+        </div>
         <div className="heroIntro">
           <RoleTyper />
           <p>Software engineering student at Metropolia in Finland, majoring in mobile development.</p>

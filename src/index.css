@@ -493,7 +493,6 @@ button {
   --look-y: 0;
   position: relative;
   display: grid;
-  align-items: end;
   min-height: clamp(40rem, 100svh, 64rem);
   background: linear-gradient(#08060e, #2a1257 70%, #120925 70%, #08060e);
   overflow: clip;
@@ -518,54 +517,70 @@ button {
   inset: auto 0 var(--horizon);
 }
 
-.heroName {
-  position: absolute;
-  inset: 16% 0 auto;
+.heroInner {
+  position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: min(11.5vw, 12rem);
-  font-size: min(13.4vw, 14rem);
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-areas:
+    'name photo'
+    'intro photo'
+    'actions photo';
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  min-height: inherit;
+  padding-block: 7.5rem 3.5rem;
+}
+
+.heroName {
+  grid-area: name;
+  font-size: min(14vw, 24svh, 13rem);
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.055em;
-  white-space: nowrap;
-  translate: calc(var(--look-x) * -26px) calc(var(--look-y) * -14px);
+  line-height: 0.86;
+  letter-spacing: -0.065em;
+  translate: calc(var(--look-x) * -18px) calc(var(--look-y) * -10px);
   transition: translate 0.5s ease-out;
 }
 
 .heroName span {
-  padding: 0 0.06em 0.05em 0;
-  background-image: linear-gradient(180deg, #fff 22%, #dfd0ff 55%, #a981ff 82%);
+  display: block;
+  width: max-content;
+  margin: -0.1em 0 0 -0.03em;
+  padding: 0.1em 0.08em 0.06em 0;
   animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
-/* The gap between the names is where he stands. */
-.heroName span:first-child {
-  justify-self: end;
-}
-
 .heroName span:last-child {
-  justify-self: start;
   animation-delay: 0.12s;
 }
 
-.heroPerson {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  z-index: 1;
-  height: min(78%, 46rem, 52vw);
-  translate: calc(-50% + var(--look-x) * 22px) calc(var(--look-y) * 6px + 6px);
-  filter: drop-shadow(0 0 46px rgba(139, 92, 246, 0.45));
+.heroPhoto {
+  position: relative;
+  grid-area: photo;
+  align-self: center;
+  justify-self: end;
+  width: min(100%, 27rem, 52svh);
+  translate: calc(var(--look-x) * 16px) calc(var(--look-y) * 8px);
   transition: translate 0.5s ease-out;
   animation: rise 1.1s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
-.heroPerson img {
-  width: auto;
-  height: 100%;
-  max-width: none;
-  mask: linear-gradient(#000 80%, transparent 99%);
+.heroPhoto::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50% 50% 1.75rem 1.75rem / 36.4% 36.4% 1.75rem 1.75rem;
+  background: linear-gradient(200deg, #f0abfc, #8b5cf6 45%, #4c1d95);
+  box-shadow: 0 0 90px 6px rgba(139, 92, 246, 0.55);
+}
+
+.heroPhoto img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  border: 5px solid var(--bg);
+  border-radius: 50% 50% 1.75rem 1.75rem / 36.4% 36.4% 1.75rem 1.75rem;
 }
 
 @keyframes rise {
@@ -575,36 +590,28 @@ button {
   }
 }
 
-.heroFoot {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 2rem;
-  padding-bottom: 3.5rem;
+.heroIntro {
+  grid-area: intro;
+}
+
+.heroActions {
+  grid-area: actions;
 }
 
 .heroIntro,
 .heroActions {
   display: grid;
-  gap: 0.9rem;
-  width: min(23.5rem, 31%);
+  gap: 0.7rem;
 }
 
 .heroIntro p,
 .heroActions p {
-  color: #d9d2ea;
-  font-size: 1.1rem;
-}
-
-.heroActions .buttonPrimary {
-  flex: 1 0 100%;
-  justify-content: center;
+  max-width: 36rem;
+  color: #e4ddf3;
+  font-size: 1.15rem;
 }
 
 .heroIntro .role {
-  min-height: 2.5em;
   color: var(--ink);
   font-family: var(--display);
   font-size: clamp(1.5rem, 2.3vw, 2.1rem);
@@ -614,9 +621,6 @@ button {
 }
 
 .roleText {
-  display: block;
-  width: max-content;
-  max-width: 100%;
   color: var(--lilac);
 }
 
@@ -1466,7 +1470,7 @@ button {
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 5;
-  border-radius: 50vw 50vw 1.75rem 1.75rem;
+  border-radius: 50% 50% 1.75rem 1.75rem / 40% 40% 1.75rem 1.75rem;
   object-fit: cover;
 }
 
@@ -1993,83 +1997,35 @@ a.contactTile p {
   }
 }
 
-/* Portrait screens: the name stacks above him, and the text moves onto the water. */
-@media (max-width: 48rem), (max-aspect-ratio: 1) {
-  .hero {
-    --horizon: 34%;
-    min-height: max(44rem, 100svh);
-  }
-
-  .hero::after {
-    height: 58%;
-    background: linear-gradient(transparent, rgba(8, 6, 14, 0.9) 45%, var(--bg) 80%);
-    z-index: 1;
+@media (max-width: 48rem) {
+  .heroInner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'name' 'photo' 'intro' 'actions';
+    gap: 1.5rem;
+    padding-block: 6.4rem 2rem;
   }
 
   .heroName {
-    inset: 6.1rem 0 auto;
-    grid-template-columns: 1fr;
-    gap: 0;
-    padding-inline: 1.1rem;
-    font-size: min(27.5vw, 13svh);
-    line-height: 0.9;
+    font-size: 28vw;
   }
 
-  .heroName span:first-child {
-    justify-self: start;
-  }
-
-  .heroName span:last-child {
-    justify-self: end;
-  }
-
-  .heroPerson {
-    bottom: 28%;
-    height: 46%;
-  }
-
-  .heroFoot {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1.1rem;
-    padding-bottom: 1.5rem;
-  }
-
-  .heroIntro,
-  .heroActions {
-    gap: 0.6rem;
-    width: auto;
+  .heroPhoto {
+    justify-self: center;
+    width: min(74vw, 22rem);
   }
 
   .heroIntro .role {
-    min-height: 0;
-    font-size: 1.45rem;
+    min-height: 2.5em;
   }
 
   .heroIntro p,
   .heroActions p {
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-
-  .heroActions .buttons {
-    display: grid;
-    grid-template-columns: 1fr auto auto;
+    font-size: 1.05rem;
   }
 
   .heroActions .buttonPrimary {
-    grid-column: 1 / -1;
-  }
-
-  .heroActions .button {
+    flex: 1 0 100%;
     justify-content: center;
-  }
-}
-
-@media (min-width: 48.01rem) and (max-aspect-ratio: 1) {
-  .heroPerson {
-    bottom: 17%;
-    height: 58%;
   }
 }
 
