@@ -4,7 +4,7 @@ import { animateInView } from '@/lib/animateInView'
 const LINES = 34
 
 /**
- * Hero backdrop: sound waves that swell towards the cursor. On touch screens the swell wanders by itself,
+ * Backdrop of the OpenSound panel: sound waves that swell towards the cursor. On touch screens the swell wanders by itself,
  * and with reduced motion the waves only drift slowly.
  */
 export default function SoundWaves() {

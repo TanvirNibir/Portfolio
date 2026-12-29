@@ -1,23 +1,27 @@
+import PageHead from '@/components/PageHead'
 import ProjectCard from '@/components/ProjectCard'
-import Reveal from '@/components/Reveal'
 import { projects } from '@/data/projects'
 
 export default function ProjectsPage() {
   return (
-    <div className="wrap page">
-      <Reveal className="sectionHead">
-        <h1>
-          My <span className="gradientText">projects</span>
-        </h1>
+    <>
+      <PageHead title="Projects">
         <p>Real screens from the apps themselves. Click one to enlarge it.</p>
-      </Reveal>
-      <div className="projectGrid">
+        <ul className="jumpLinks">
+          {projects.map(({ id, name, accent }) => (
+            <li key={id}>
+              <a className="chip" href={`#${id}`} style={{ '--accent': accent }}>
+                {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </PageHead>
+      <div className="projectList">
         {projects.map((project) => (
-          <Reveal key={project.id}>
-            <ProjectCard project={project} />
-          </Reveal>
+          <ProjectCard key={project.id} project={project} />
         ))}
       </div>
-    </div>
+    </>
   )
 }

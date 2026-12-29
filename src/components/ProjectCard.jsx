@@ -1,33 +1,40 @@
 import { ArrowRight, BookOpen, Check, Github } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import GlassCard from './GlassCard'
 import PacketDemo from './PacketDemo'
 import ScreenGallery from './ScreenGallery'
+import SoundWaves from './SoundWaves'
+import Tilt from './Tilt'
 import WeCleanDemo from './WeCleanDemo'
 
 const visuals = { packet: PacketDemo, weclean: WeCleanDemo }
 
+/** Panel in the project's own colour. Featured projects get a poster-sized title; the others are compact. */
 export default function ProjectCard({ project }) {
   const Visual = visuals[project.visual]
 
   return (
-    <GlassCard as="article" id={project.id} className="project">
-      <div className="projectVisual">
-        {Visual ? <Visual /> : <ScreenGallery screens={project.screens} name={project.name} />}
-      </div>
-      <div className="projectText">
+    <article
+      id={project.id}
+      className={`project ${project.featured ? 'isLarge' : ''}`}
+      style={{ '--accent': project.accent }}
+    >
+      {project.visual === 'packet' && <SoundWaves />}
+      <div className="projectHead">
         <h3>{project.name}</h3>
         <p className="projectSummary">{project.summary}</p>
+      </div>
+      <Tilt className="projectVisual">
+        {Visual ? <Visual /> : <ScreenGallery screens={project.screens} name={project.name} />}
+      </Tilt>
+      <div className="projectText">
         <p>{project.detail}</p>
-        {project.points && (
-          <ul className="points">
-            {project.points.map((point) => (
-              <li key={point}>
-                <Check size={18} aria-hidden="true" /> {point}
-              </li>
-            ))}
-          </ul>
-        )}
+        <ul className="points">
+          {project.points.map((point) => (
+            <li key={point}>
+              <Check size={18} aria-hidden="true" /> {point}
+            </li>
+          ))}
+        </ul>
         {project.status && <p className="projectStatus">{project.status}</p>}
         <ul className="tags">
           {project.tech.map((tech) => (
@@ -50,6 +57,6 @@ export default function ProjectCard({ project }) {
           )}
         </p>
       </div>
-    </GlassCard>
+    </article>
   )
 }

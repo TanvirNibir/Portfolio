@@ -1,6 +1,11 @@
 import { useEffect, useRef } from 'react'
-import { tools } from '@/data/skills'
+import { toolKinds } from '@/data/skills'
 import { animateInView } from '@/lib/animateInView'
+
+// Mix the kinds, so neighbouring bubbles differ in colour.
+const bubbles = toolKinds
+  .flatMap(({ id, tools }) => tools.map((name, i) => ({ name, kind: id, order: (i + 0.5) / tools.length })))
+  .sort((a, b) => a.order - b.order)
 
 /** Bubbles that drift, bump into each other and move out of the way of the cursor or finger. */
 export default function ToolBubbles() {
@@ -13,14 +18,14 @@ export default function ToolBubbles() {
     const pointer = { x: -999, y: -999 }
     let width = 0
     let height = 0
-    let bubbles = []
+    let balls = []
 
     const place = () => {
       width = box.clientWidth
       height = box.clientHeight
       const cols = Math.max(3, Math.round(Math.sqrt((nodes.length * width) / height)))
       const rows = Math.ceil(nodes.length / cols)
-      bubbles = nodes.map((node, i) => {
+      balls = nodes.map((node, i) => {
         const angle = i * 2.4
         return {
           node,
@@ -36,7 +41,7 @@ export default function ToolBubbles() {
     }
 
     const step = () => {
-      for (const b of bubbles) {
+      for (const b of balls) {
         const dx = b.x - pointer.x
         const dy = b.y - pointer.y
         const d = Math.hypot(dx, dy) || 1
@@ -53,10 +58,10 @@ export default function ToolBubbles() {
         b.x += b.vx
         b.y += b.vy
       }
-      for (let i = 0; i < bubbles.length; i++) {
-        for (let j = i + 1; j < bubbles.length; j++) {
-          const a = bubbles[i]
-          const b = bubbles[j]
+      for (let i = 0; i < balls.length; i++) {
+        for (let j = i + 1; j < balls.length; j++) {
+          const a = balls[i]
+          const b = balls[j]
           const dx = b.x - a.x
           const dy = b.y - a.y
           const d = Math.hypot(dx, dy) || 1
@@ -77,7 +82,7 @@ export default function ToolBubbles() {
           }
         }
       }
-      for (const b of bubbles) {
+      for (const b of balls) {
         if (b.x < b.r || b.x > width - b.r) b.vx = Math.abs(b.vx) * (b.x < b.r ? 1 : -1)
         if (b.y < b.r || b.y > height - b.r) b.vy = Math.abs(b.vy) * (b.y < b.r ? 1 : -1)
         b.x = Math.min(Math.max(b.x, b.r), width - b.r)
@@ -86,7 +91,7 @@ export default function ToolBubbles() {
     }
 
     const paint = () => {
-      for (const b of bubbles) b.node.style.transform = `translate(${b.x - b.r}px, ${b.y - b.r}px)`
+      for (const b of balls) b.node.style.transform = `translate(${b.x - b.r}px, ${b.y - b.r}px)`
     }
 
     const move = (e) => {
@@ -123,10 +128,21 @@ export default function ToolBubbles() {
   }, [])
 
   return (
-    <ul className="bubbles" ref={boxRef}>
-      {tools.map((tool) => (
-        <li key={tool}>{tool}</li>
-      ))}
-    </ul>
+    <>
+      <ul className="bubbleKey">
+        {toolKinds.map(({ id, label }) => (
+          <li key={id} data-kind={id}>
+            {label}
+          </li>
+        ))}
+      </ul>
+      <ul className="bubbles" ref={boxRef}>
+        {bubbles.map(({ name, kind }) => (
+          <li key={name} data-kind={kind}>
+            {name}
+          </li>
+        ))}
+      </ul>
+    </>
   )
 }

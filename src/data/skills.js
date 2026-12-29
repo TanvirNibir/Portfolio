@@ -35,30 +35,18 @@ export const skillGroups = [
   },
 ]
 
-// Shown as the floating bubbles.
-export const tools = [
-  'Kotlin',
-  'Compose',
-  'Java',
-  'Python',
-  'JavaScript',
-  'React',
-  'Node.js',
-  'Express',
-  'Flask',
-  'MongoDB',
-  'Firebase',
-  'Ktor',
-  'Retrofit',
-  'Go',
-  'PostgreSQL',
-  'Docker',
-  'Git',
-  'GitHub',
-  'Gemini',
-  'Vite',
-  'Postman',
-  'IntelliJ',
-  'VS Code',
-  'Cursor',
+// Shown as the floating bubbles, coloured by kind.
+export const toolKinds = [
+  { id: 'language', label: 'Languages', tools: ['Kotlin', 'Java', 'Python', 'JavaScript', 'Go'] },
+  {
+    id: 'framework',
+    label: 'Frameworks',
+    tools: ['Compose', 'React', 'Node.js', 'Express', 'Flask', 'Ktor', 'Retrofit'],
+  },
+  { id: 'data', label: 'Data and AI', tools: ['MongoDB', 'PostgreSQL', 'Firebase', 'Gemini'] },
+  {
+    id: 'tool',
+    label: 'Everyday tools',
+    tools: ['Docker', 'Git', 'GitHub', 'Vite', 'Postman', 'IntelliJ', 'VS Code', 'Cursor'],
+  },
 ]

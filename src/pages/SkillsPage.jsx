@@ -1,53 +1,68 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { FlaskConical, Globe, Smartphone } from 'lucide-react'
-import GlassCard from '@/components/GlassCard'
+import { ArrowRight } from 'lucide-react'
+import PageHead from '@/components/PageHead'
 import Reveal from '@/components/Reveal'
 import ToolBubbles from '@/components/ToolBubbles'
 import { projects } from '@/data/projects'
 import { skillGroups } from '@/data/skills'
 
-const nameOf = Object.fromEntries(projects.map((p) => [p.id, p.name]))
-const icons = [Smartphone, Globe, FlaskConical]
+const projectOf = Object.fromEntries(projects.map((p) => [p.id, p]))
 
 export default function SkillsPage() {
+  const [picked, setPicked] = useState(null)
+
   return (
     <>
-      <div className="wrap page">
-        <Reveal className="sectionHead">
-          <h1>
-            Skills and <span className="gradientText">technologies</span>
-          </h1>
-          <p>Each one links to the projects where I used it.</p>
-        </Reveal>
-        <div className="skillGrid">
-          {skillGroups.map((group, i) => {
-            const Icon = icons[i]
-            return (
-              <Reveal key={group.title} delay={i * 0.1}>
-                <GlassCard as="section" className="skillCard">
-                  <span className="iconBadge">
-                    <Icon size={24} />
-                  </span>
-                  <h2>{group.title}</h2>
-                  <dl>
-                    {group.skills.map((skill) => (
-                      <div key={skill.name}>
-                        <dt>{skill.name}</dt>
-                        <dd>
-                          {skill.in.map((id) => (
-                            <Link key={id} to={`/projects#${id}`}>
-                              {nameOf[id]}
-                            </Link>
-                          ))}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </GlassCard>
-              </Reveal>
-            )
-          })}
+      <PageHead title="Skills">
+        <p>Pick a project to see what I used in it.</p>
+      </PageHead>
+      <div className="wrap" style={{ '--accent': projectOf[picked]?.accent }}>
+        <div className="skillFilter" role="group" aria-label="Show the skills used in">
+          {projects.map(({ id, name, accent }) => (
+            <button
+              key={id}
+              type="button"
+              className="chip"
+              style={{ '--accent': accent }}
+              aria-pressed={picked === id}
+              onClick={() => setPicked(picked === id ? null : id)}
+            >
+              {name}
+            </button>
+          ))}
         </div>
+        <div className="skillGroups" data-filtered={picked ? '' : undefined}>
+          {skillGroups.map((group) => (
+            <Reveal key={group.title}>
+              <section className="skillGroup">
+                <h2>{group.title}</h2>
+                <ul>
+                  {group.skills.map((skill) => (
+                    <li key={skill.name} data-lit={skill.in.includes(picked) || undefined}>
+                      {skill.name}
+                      <span className="skillDots" aria-hidden="true">
+                        {skill.in.map((id) => (
+                          <i key={id} style={{ '--accent': projectOf[id].accent }} />
+                        ))}
+                      </span>
+                      <span className="srOnly">
+                        , used in {skill.in.map((id) => projectOf[id].name).join(', ')}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </Reveal>
+          ))}
+        </div>
+        <p className="skillMore">
+          {picked && (
+            <Link to={`/projects#${picked}`}>
+              See {projectOf[picked].name} <ArrowRight size={20} />
+            </Link>
+          )}
+        </p>
       </div>
       <section className="wrap section" aria-labelledby="tools">
         <Reveal className="sectionHead">

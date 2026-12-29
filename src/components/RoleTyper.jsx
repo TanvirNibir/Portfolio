@@ -26,7 +26,6 @@ export default function RoleTyper() {
       <span className="srOnly">I build Android apps, full-stack web apps and AI-powered tools.</span>
       <span aria-hidden="true">
         I build <span className="roleText">{roles[index].slice(0, length)}</span>
-        <span className="caret" />
       </span>
     </p>
   )

@@ -20,7 +20,7 @@ export default function Header() {
   return (
     <header className="header">
       <div className="headerBar">
-        <Link to="/" className="logo gradientText">
+        <Link to="/" className="logo">
           Tanvir Nibir
         </Link>
         <nav className="nav" aria-label="Main">

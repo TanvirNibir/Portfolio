@@ -43,7 +43,12 @@ export default function ScreenGallery({ screens, name }) {
       {screens.length > 1 && (
         <div className="modes" role="group" aria-label={`${name} screen`}>
           {screens.map((item) => (
-            <button key={item.label} type="button" aria-pressed={item === screen} onClick={() => setScreen(item)}>
+            <button
+              key={item.label}
+              type="button"
+              aria-pressed={item === screen}
+              onClick={() => setScreen(item)}
+            >
               {item.label}
             </button>
           ))}

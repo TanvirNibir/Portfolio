@@ -1,4 +1,4 @@
-// `featured` projects also appear on the home page.
+// `featured` projects get a large panel and also appear on the home page. `accent` colours a project everywhere.
 // Give a project `screens` (files in public/images/projects) or a custom `visual` from ProjectCard.jsx.
 const metroEvalSize = { width: 1280, height: 800 }
 const webAppSize = { width: 1440, height: 960 }
@@ -7,11 +7,13 @@ export const projects = [
   {
     id: 'weclean',
     name: 'WeClean',
+    accent: '#2dd4bf',
     featured: true,
     visual: 'weclean',
     summary:
       'One app for cleaning teams: shifts, checklists, supplies and keys, on Android and iOS from a single Kotlin code base.',
-    detail: 'Built with two teammates at Metropolia. My part was the mobile app and the server endpoints behind it:',
+    detail:
+      'Built with two teammates at Metropolia. My part was the mobile app and the server endpoints behind it:',
     points: [
       'Shared Compose screens and logic for Android and iOS',
       'NFC key rings that workers scan to check out and return',
@@ -25,6 +27,7 @@ export const projects = [
   {
     id: 'metroeval',
     name: 'MetroEval',
+    accent: '#fb9a5b',
     featured: true,
     summary: 'AI feedback on student code that also checks whether the student understands it.',
     detail: 'A grader that only reads the code can be fooled. This one asks the student. I built it alone:',
@@ -78,24 +81,29 @@ export const projects = [
   {
     id: 'opensound',
     name: 'OpenSound',
+    accent: '#b69cff',
     featured: true,
     visual: 'packet',
-    summary: 'An open-source companion app for Sony headphones on Android and desktop. No account, no tracking.',
+    summary:
+      'An open-source companion app for Sony headphones on Android and desktop. No account, no tracking.',
     detail: 'Sony does not document how its headphones talk to the phone, so I worked it out:',
     points: [
       'Captured the Bluetooth traffic of a WH-ULT900N and documented the packet format',
       'Wrote the codec and checked its framing rules against 656 captured frames',
       'Built a fake headset, so the rest can be tested without the hardware',
     ],
-    status: 'In development. The protocol, Android transport and domain layers are written; the app screens come next.',
+    status:
+      'In development. The protocol, Android transport and domain layers are written; the app screens come next.',
     tech: ['Kotlin Multiplatform', 'Compose', 'Coroutines', 'Bluetooth RFCOMM', 'GitHub Actions'],
     code: 'https://github.com/TanvirNibir/opensound',
   },
   {
     id: 'cafeteria-simulator',
     name: 'Cafeteria Simulator',
+    accent: '#6cb2ff',
     summary: 'A discrete event simulation that shows where the queues build up in a student cafeteria.',
-    detail: 'Built in a team at Metropolia. I wrote the service points, the tracking of customers turned away, and the live statistics.',
+    detail:
+      'Built in a team at Metropolia. I wrote the service points, the tracking of customers turned away, and the live statistics.',
     points: [
       'Meal stations, cashiers, self-service and coffee, each with its own queue',
       'Live charts of queue length and how busy each station is',
@@ -119,6 +127,7 @@ export const projects = [
   {
     id: 'bookish',
     name: 'Bookish',
+    accent: '#6ee7a0',
     summary: 'A personal library with reading progress, notes, reviews and AI book suggestions.',
     detail: 'A full-stack app with its own API and accounts:',
     points: [
@@ -156,6 +165,7 @@ export const projects = [
   {
     id: 'coffee-machine',
     name: 'Coffee Machine POS',
+    accent: '#f5c451',
     summary: 'A point-of-sale system for a coffee shop, with a cart, receipts and an admin dashboard.',
     detail: 'It started as a console exercise and grew into a full web app:',
     points: [
@@ -193,4 +203,4 @@ export const projects = [
 ]
 
 export const featured = projects.filter((p) => p.featured)
-export const technologyCount = new Set(projects.flatMap((p) => p.tech)).size
+export const technologies = [...new Set(projects.flatMap((p) => p.tech))]

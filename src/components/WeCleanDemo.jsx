@@ -3,11 +3,27 @@ import { AnimatePresence, motion } from 'framer-motion'
 
 const screens = [
   { id: 'areas', label: 'Areas', text: 'Every work area shows its chemicals, key rings and audit status.' },
-  { id: 'checklist', label: 'Checklists', text: 'Workers tick off tasks with photo proof and report problems on the spot.' },
-  { id: 'keys', label: 'NFC keys', text: 'Scan a key ring to check it out or return it. Late sets are flagged.' },
+  {
+    id: 'checklist',
+    label: 'Checklists',
+    text: 'Workers tick off tasks with photo proof and report problems on the spot.',
+  },
+  {
+    id: 'keys',
+    label: 'NFC keys',
+    text: 'Scan a key ring to check it out or return it. Late sets are flagged.',
+  },
   { id: 'shifts', label: 'Shifts', text: 'Managers plan and repeat shifts. Overlapping ones are refused.' },
-  { id: 'supplies', label: 'Supplies', text: 'Order by name or barcode. Low stock turns into a suggested order.' },
-  { id: 'dashboard', label: 'Dashboard', text: 'Managers follow tasks, keys and stock over the last seven days.' },
+  {
+    id: 'supplies',
+    label: 'Supplies',
+    text: 'Order by name or barcode. Low stock turns into a suggested order.',
+  },
+  {
+    id: 'dashboard',
+    label: 'Dashboard',
+    text: 'Managers follow tasks, keys and stock over the last seven days.',
+  },
 ]
 
 const phones = [
@@ -23,7 +39,12 @@ export default function WeCleanDemo() {
       <div className="wecleanTop">
         <div className="modes" role="group" aria-label="WeClean screen">
           {screens.map((item) => (
-            <button key={item.id} type="button" aria-pressed={item === screen} onClick={() => setScreen(item)}>
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={item === screen}
+              onClick={() => setScreen(item)}
+            >
               {item.label}
             </button>
           ))}

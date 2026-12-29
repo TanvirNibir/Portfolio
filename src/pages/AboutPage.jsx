@@ -1,20 +1,25 @@
-import { motion } from 'framer-motion'
 import { FileText, Mail } from 'lucide-react'
-import CountUp from '@/components/CountUp'
+import CreditRing from '@/components/CreditRing'
 import GlassCard from '@/components/GlassCard'
+import Journey from '@/components/Journey'
+import PageHead from '@/components/PageHead'
 import Reveal from '@/components/Reveal'
 import { profile, studies } from '@/data/profile'
 
-const progress = studies.creditsDone / studies.creditsTotal
-
 export default function AboutPage() {
   return (
-    <div className="wrap page">
-      <div className="about">
-        <Reveal className="aboutText">
-          <h1>
-            About <span className="gradientText">me</span>
-          </h1>
+    <>
+      <PageHead title="About me" />
+      <div className="wrap about">
+        <Reveal className="aboutPhoto">
+          <img
+            src="/images/about/winter.webp"
+            width="840"
+            height="1007"
+            alt="Tanvir on a snowy square under street lights"
+          />
+        </Reveal>
+        <Reveal className="aboutText" delay={0.1}>
           <p className="aboutLead">
             I got into software because I wanted to know how the things I use every day work.
           </p>
@@ -23,10 +28,18 @@ export default function AboutPage() {
             full-stack web apps in React, Flask and Node.js. Now most of my time goes into Kotlin and Android.
           </p>
           <p>
-            I'm looking for an internship or part-time role where I can work on a real product as part of a
+            I’m looking for an internship or part-time role where I can work on a real product as part of a
             strong team.
           </p>
-          <ul className="socials">
+          <dl className="languages">
+            {profile.languages.map(({ name, level }) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{level}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="buttons">
             <li>
               <a className="button buttonPrimary" href={profile.cv} target="_blank" rel="noopener noreferrer">
                 <FileText size={18} /> View my CV
@@ -34,65 +47,42 @@ export default function AboutPage() {
             </li>
             {profile.links.map(({ icon: Icon, label, href }) => (
               <li key={label}>
-                <a className="button" href={href} target="_blank" rel="noopener noreferrer">
-                  <Icon size={18} /> {label}
+                <a
+                  className="button buttonIcon"
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                >
+                  <Icon size={20} />
                 </a>
               </li>
             ))}
             <li>
-              <a className="button" href={`mailto:${profile.email}`}>
-                <Mail size={18} /> Email
+              <a className="button buttonIcon" href={`mailto:${profile.email}`} aria-label="Email">
+                <Mail size={20} />
               </a>
             </li>
           </ul>
         </Reveal>
-        <Reveal delay={0.15} className="aboutPhoto">
-          <img
-            src="/images/about/winter.webp"
-            width="840"
-            height="1007"
-            alt="Tanvir on a snowy square under street lights"
-          />
-        </Reveal>
       </div>
 
-      <Reveal className="section">
+      <section className="wrap section journeySection" aria-labelledby="journey">
+        <h2 id="journey">How I got here</h2>
+        <Journey />
+      </section>
+
+      <Reveal className="wrap section">
         <GlassCard as="section" className="education" aria-labelledby="education">
-          <div className="ring">
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <defs>
-                <linearGradient id="ringColour" x1="0" y1="0" x2="1" y2="1">
-                  <stop stopColor="#7c3aed" />
-                  <stop offset="1" stopColor="#e879f9" />
-                </linearGradient>
-              </defs>
-              <circle cx="60" cy="60" r="52" className="ringTrack" />
-              <motion.circle
-                cx="60"
-                cy="60"
-                r="52"
-                className="ringValue"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: progress }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.4, ease: 'easeOut' }}
-              />
-            </svg>
-            <p>
-              <strong>
-                <CountUp value={studies.creditsDone} />
-              </strong>
-              of {studies.creditsTotal} credits
-            </p>
-          </div>
+          <CreditRing />
           <div className="educationText">
             <h2 id="education">Education</h2>
             <p className="educationSchool">{studies.school}</p>
             <p>{studies.programme}</p>
           </div>
           <p className="gpa">
-            <strong className="gradientText">{studies.gpa.toFixed(1)}</strong>
-            GPA
+            <strong>{studies.gpa.toFixed(1)}</strong>
+            GPA out of 5
           </p>
           <div className="courses">
             {studies.courses.map((group) => (
@@ -108,6 +98,6 @@ export default function AboutPage() {
           </div>
         </GlassCard>
       </Reveal>
-    </div>
+    </>
   )
 }

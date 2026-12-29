@@ -7,6 +7,12 @@ export const profile = {
   // Web3Forms access key for the contact form. It is public by design; get one at web3forms.com.
   formKey: '26564105-eb23-4351-87b5-ad2221a12202',
   github: 'https://github.com/TanvirNibir',
+  linkedin: 'https://www.linkedin.com/in/tanvirnibir/',
+  languages: [
+    { name: 'English', level: 'fluent' },
+    { name: 'Bengali', level: 'native' },
+    { name: 'Finnish', level: 'basic' },
+  ],
   links: [
     { icon: Github, label: 'GitHub', href: 'https://github.com/TanvirNibir' },
     { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/tanvirnibir/' },
