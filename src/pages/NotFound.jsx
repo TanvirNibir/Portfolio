@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom'
-import PageHead from '@/components/PageHead'
 
 export default function NotFound() {
   return (
-    <PageHead title="Page not found">
+    <header className="pageHead">
+      <h1>Page not found</h1>
       <p>The address may be mistyped, or the page has moved.</p>
-      <p className="buttons">
-        <Link to="/" className="button buttonPrimary">
+      <p>
+        <Link to="/" className="button">
           Go to the home page
         </Link>
       </p>
-    </PageHead>
+    </header>
   )
 }

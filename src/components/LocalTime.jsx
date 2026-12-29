@@ -15,12 +15,5 @@ export default function LocalTime() {
     return () => clearInterval(timer)
   }, [])
 
-  const [hours, minutes] = format.format(now).split(':')
-  return (
-    <time className="clock">
-      {hours}
-      <span>:</span>
-      {minutes}
-    </time>
-  )
+  return <time>{format.format(now)}</time>
 }

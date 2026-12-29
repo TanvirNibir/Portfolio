@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
 
-const navItems = [
+const pages = [
   { name: 'Home', path: '/' },
+  { name: 'Projects', path: '/projects' },
   { name: 'About', path: '/about' },
   { name: 'Skills', path: '/skills' },
-  { name: 'Projects', path: '/projects' },
   { name: 'Contact', path: '/contact' },
 ]
 
@@ -17,58 +15,43 @@ export default function Header() {
 
   useEffect(() => setOpen(false), [pathname])
 
+  useEffect(() => {
+    if (!open) return undefined
+    const close = (e) => e.key === 'Escape' && setOpen(false)
+    document.documentElement.dataset.menu = 'open'
+    window.addEventListener('keydown', close)
+    return () => {
+      delete document.documentElement.dataset.menu
+      window.removeEventListener('keydown', close)
+    }
+  }, [open])
+
   return (
-    <header className="header">
-      <div className="headerBar">
-        <Link to="/" className="logo">
+    <>
+      <header className="header">
+        <Link to="/" className="headerName">
           Tanvir Nibir
         </Link>
-        <nav className="nav" aria-label="Main">
-          {navItems.map(({ name, path }) => (
-            <NavLink key={path} to={path} end={path === '/'} className="navLink">
-              {({ isActive }) => (
-                <>
-                  {isActive && (
-                    <motion.span
-                      layoutId="navPill"
-                      className="navPill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    />
-                  )}
-                  <span>{name}</span>
-                </>
-              )}
+        <nav aria-label="Main">
+          {pages.map(({ name, path }) => (
+            <NavLink key={path} to={path} end={path === '/'}>
+              {name}
             </NavLink>
           ))}
         </nav>
-        <button
-          type="button"
-          className="menuButton"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
+        <button type="button" className="menuButton" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? 'Close' : 'Menu'}
         </button>
-      </div>
-      <AnimatePresence>
-        {open && (
-          <motion.nav
-            className="mobileNav"
-            aria-label="Main"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.2 }}
-          >
-            {navItems.map(({ name, path }) => (
-              <NavLink key={path} to={path} end={path === '/'} onClick={() => setOpen(false)}>
-                {name}
-              </NavLink>
-            ))}
-          </motion.nav>
-        )}
-      </AnimatePresence>
-    </header>
+      </header>
+      {open && (
+        <nav className="menu" aria-label="Main">
+          {pages.map(({ name, path }) => (
+            <NavLink key={path} to={path} end={path === '/'} onClick={() => setOpen(false)}>
+              {name}
+            </NavLink>
+          ))}
+        </nav>
+      )}
+    </>
   )
 }
