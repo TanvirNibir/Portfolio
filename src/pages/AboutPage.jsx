@@ -1,28 +1,43 @@
-import { FileText, Mail } from 'lucide-react'
-import CreditRing from '@/components/CreditRing'
-import GlassCard from '@/components/GlassCard'
-import Journey from '@/components/Journey'
-import PageHead from '@/components/PageHead'
+import { Link } from 'react-router-dom'
+import Facts from '@/components/Facts'
 import Reveal from '@/components/Reveal'
 import { profile, studies } from '@/data/profile'
+import { journey } from '@/data/journey'
+
+const education = [
+  ...studies.courses.map(({ title, items }) => ({ label: title, items })),
+  {
+    label: 'So far',
+    items: [
+      `${studies.creditsDone} of ${studies.creditsTotal} credits`,
+      `GPA ${studies.gpa.toFixed(1)} out of 5`,
+    ],
+  },
+  { label: 'Languages', items: profile.languages.map(({ name, level }) => `${name}, ${level}`) },
+]
 
 export default function AboutPage() {
   return (
     <>
-      <PageHead title="About me" />
-      <div className="wrap about">
-        <Reveal className="aboutPhoto">
-          <img
-            src="/images/about/winter.webp"
-            width="840"
-            height="1007"
-            alt="Tanvir on a snowy square under street lights"
-          />
-        </Reveal>
-        <Reveal className="aboutText" delay={0.1}>
-          <p className="aboutLead">
-            I got into software because I wanted to know how the things I use every day work.
-          </p>
+      <header className="pageHead">
+        <h1>About</h1>
+        <p className="statement">
+          I got into software because I wanted to know how the things I use every day work.
+        </p>
+      </header>
+
+      <figure className="widePhoto">
+        <img
+          src="/images/about/winter-street.webp"
+          width="1284"
+          height="1540"
+          alt="Tanvir from behind in a black coat, on a snowy crossing under street lights"
+        />
+      </figure>
+
+      <div className="split">
+        <h2>Now</h2>
+        <div className="prose">
           <p>
             I study Software Engineering at Metropolia, majoring in Mobile Development. My first projects were
             full-stack web apps in React, Flask and Node.js. Now most of my time goes into Kotlin and Android.
@@ -31,73 +46,43 @@ export default function AboutPage() {
             I’m looking for an internship or part-time role where I can work on a real product as part of a
             strong team.
           </p>
-          <dl className="languages">
-            {profile.languages.map(({ name, level }) => (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd>{level}</dd>
-              </div>
-            ))}
-          </dl>
-          <ul className="buttons">
-            <li>
-              <a className="button buttonPrimary" href={profile.cv} target="_blank" rel="noopener noreferrer">
-                <FileText size={18} /> View my CV
-              </a>
-            </li>
-            {profile.links.map(({ icon: Icon, label, href }) => (
-              <li key={label}>
-                <a
-                  className="button buttonIcon"
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                >
-                  <Icon size={20} />
-                </a>
-              </li>
-            ))}
-            <li>
-              <a className="button buttonIcon" href={`mailto:${profile.email}`} aria-label="Email">
-                <Mail size={20} />
-              </a>
-            </li>
-          </ul>
-        </Reveal>
+          <p className="links">
+            <a href={profile.cv} target="_blank" rel="noopener noreferrer">
+              Read my CV
+            </a>
+            <Link to="/contact">Write to me</Link>
+          </p>
+          <Reveal>
+            <img
+              src="/images/about/lake.webp"
+              width="1600"
+              height="1009"
+              alt="Tanvir by a lake in Finland"
+              loading="lazy"
+            />
+          </Reveal>
+        </div>
       </div>
 
-      <section className="wrap section journeySection" aria-labelledby="journey">
-        <h2 id="journey">How I got here</h2>
-        <Journey />
+      <section className="split" aria-labelledby="journey">
+        <h2 id="journey">So far</h2>
+        <ol className="journey">
+          {journey.map(({ date, title, text, project, link }) => (
+            <li key={title}>
+              <span>{date}</span>
+              <div>
+                <h3>{project || link ? <Link to={link ?? `/projects#${project}`}>{title}</Link> : title}</h3>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <Reveal className="wrap section">
-        <GlassCard as="section" className="education" aria-labelledby="education">
-          <CreditRing />
-          <div className="educationText">
-            <h2 id="education">Education</h2>
-            <p className="educationSchool">{studies.school}</p>
-            <p>{studies.programme}</p>
-          </div>
-          <p className="gpa">
-            <strong>{studies.gpa.toFixed(1)}</strong>
-            GPA out of 5
-          </p>
-          <div className="courses">
-            {studies.courses.map((group) => (
-              <div key={group.title}>
-                <h3>{group.title}</h3>
-                <ul className="tags">
-                  {group.items.map((course) => (
-                    <li key={course}>{course}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </GlassCard>
-      </Reveal>
+      <section className="split" aria-labelledby="education">
+        <h2 id="education">Studies</h2>
+        <Facts rows={education} />
+      </section>
     </>
   )
 }

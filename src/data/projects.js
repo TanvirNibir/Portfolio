@@ -1,4 +1,4 @@
-// `featured` projects get a large panel and also appear on the home page. `accent` colours a project everywhere.
+// `featured` projects lead the home page. `cover` is a render in public/images/covers with the real app on screen.
 // Give a project `screens` (files in public/images/projects) or a custom `visual` from ProjectCard.jsx.
 const metroEvalSize = { width: 1280, height: 800 }
 const webAppSize = { width: 1440, height: 960 }
@@ -7,7 +7,10 @@ export const projects = [
   {
     id: 'weclean',
     name: 'WeClean',
-    accent: '#2dd4bf',
+    year: 2026,
+    line: 'Shifts, checklists and keys for cleaning teams',
+    cover: 'weclean.webp',
+    coverAlt: 'Two phones in fresh snow, showing WeClean on Android and iOS',
     featured: true,
     visual: 'weclean',
     summary:
@@ -27,7 +30,10 @@ export const projects = [
   {
     id: 'metroeval',
     name: 'MetroEval',
-    accent: '#fb9a5b',
+    year: 2025,
+    line: 'A grader that asks the student',
+    cover: 'metroeval.webp',
+    coverAlt: 'Laptop by a window at dusk, showing three questions from MetroEval',
     featured: true,
     summary: 'AI feedback on student code that also checks whether the student understands it.',
     detail: 'A grader that only reads the code can be fooled. This one asks the student. I built it alone:',
@@ -81,7 +87,10 @@ export const projects = [
   {
     id: 'opensound',
     name: 'OpenSound',
-    accent: '#b69cff',
+    year: 2026,
+    line: 'Sony headphones without Sony’s app',
+    cover: 'opensound.webp',
+    coverAlt: 'Black over-ear headphones standing in snow between birches',
     featured: true,
     visual: 'packet',
     summary:
@@ -100,7 +109,10 @@ export const projects = [
   {
     id: 'cafeteria-simulator',
     name: 'Cafeteria Simulator',
-    accent: '#6cb2ff',
+    year: 2025,
+    line: 'Where lunch queues build up',
+    cover: 'cafeteria-simulator.webp',
+    coverAlt: 'Tablet with the simulator on an orange cafeteria tray',
     summary: 'A discrete event simulation that shows where the queues build up in a student cafeteria.',
     detail:
       'Built in a team at Metropolia. I wrote the service points, the tracking of customers turned away, and the live statistics.',
@@ -127,7 +139,10 @@ export const projects = [
   {
     id: 'bookish',
     name: 'Bookish',
-    accent: '#6ee7a0',
+    year: 2025,
+    line: 'A shelf for what you read',
+    cover: 'bookish.webp',
+    coverAlt: 'Tablet with a Bookish shelf next to a stack of books',
     summary: 'A personal library with reading progress, notes, reviews and AI book suggestions.',
     detail: 'A full-stack app with its own API and accounts:',
     points: [
@@ -165,7 +180,10 @@ export const projects = [
   {
     id: 'coffee-machine',
     name: 'Coffee Machine POS',
-    accent: '#f5c451',
+    year: 2024,
+    line: 'A till that began as a console exercise',
+    cover: 'coffee-machine.webp',
+    coverAlt: 'Tablet with the Coffee Machine till, coffee beans and a cup',
     summary: 'A point-of-sale system for a coffee shop, with a cart, receipts and an admin dashboard.',
     detail: 'It started as a console exercise and grew into a full web app:',
     points: [

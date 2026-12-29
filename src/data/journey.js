@@ -1,4 +1,4 @@
-// `project` is an id from projects.js; it sets the link and the colour of the dot.
+// `project` is an id from projects.js; the title links to it.
 export const journey = [
   {
     date: 'August 2024',

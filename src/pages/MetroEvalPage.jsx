@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
-import { ArrowLeft, Github } from 'lucide-react'
-import GlassCard from '@/components/GlassCard'
+import Cover from '@/components/Cover'
 import LoopingVideo from '@/components/LoopingVideo'
-import PageHead from '@/components/PageHead'
 import Reveal from '@/components/Reveal'
+import { projects } from '@/data/projects'
+
+const project = projects.find(({ id }) => id === 'metroeval')
 
 const decisions = [
   {
@@ -32,34 +33,25 @@ const attacks = [
 
 export default function MetroEvalPage() {
   return (
-    <article className="study" style={{ '--accent': '#fb9a5b' }}>
-      <PageHead
-        title="MetroEval checks the student, not just the code"
-        before={
-          <p>
-            <Link className="backLink" to="/projects#metroeval">
-              <ArrowLeft size={18} /> Projects
-            </Link>
-          </p>
-        }
-      >
-        <p>
+    <article>
+      <header className="pageHead">
+        <p className="links">
+          <Link to="/projects#metroeval">All projects</Link>
+        </p>
+        <h1 className="long">MetroEval checks the student, not just the code</h1>
+        <p className="lead">
           AI makes it easy to hand in code you don’t understand. A grader that only reads the code can’t tell
           the difference, so I built one that asks.
         </p>
-        <p className="buttons">
-          <a
-            className="button buttonPrimary"
-            href="https://github.com/TanvirNibir/MetroEval"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Github size={18} /> View code
+        <p className="links">
+          <a href="https://github.com/TanvirNibir/MetroEval" target="_blank" rel="noopener noreferrer">
+            View code
           </a>
         </p>
-      </PageHead>
+      </header>
+      <Cover project={project} eager />
 
-      <div className="wrap">
+      <div>
         <Reveal className="studyVideo">
           <LoopingVideo
             src="/images/projects/metroeval-demo.mp4"
@@ -72,7 +64,7 @@ export default function MetroEvalPage() {
           <p>38 seconds of the real app: feedback, bug hunt, the oral check, then the teacher’s warning.</p>
         </Reveal>
 
-        <Reveal className="studySection">
+        <Reveal className="split">
           <h2>How it works</h2>
           <div className="prose">
             <p>
@@ -88,26 +80,26 @@ export default function MetroEvalPage() {
           </div>
         </Reveal>
 
-        <section className="studySection" aria-labelledby="decisions">
+        <section className="split" aria-labelledby="decisions">
           <Reveal>
             <h2 id="decisions">Four decisions that shaped it</h2>
           </Reveal>
           <div className="decisionGrid">
             {decisions.map(({ title, text }, i) => (
               <Reveal key={title} delay={(i % 2) * 0.08}>
-                <GlassCard className="decision">
+                <div className="decision">
                   <h3>{title}</h3>
                   <p>{text}</p>
-                </GlassCard>
+                </div>
               </Reveal>
             ))}
           </div>
         </section>
 
-        <Reveal className="studySection">
+        <Reveal className="split">
           <h2>Trying to cheat it</h2>
-          <p>I hid instructions in student work and ran it through the app.</p>
-          <GlassCard className="attacks">
+          <div className="attacks">
+            <p>I hid instructions in student work and ran it through the app.</p>
             <dl>
               {attacks.map(([attempt, result]) => (
                 <div key={attempt}>
@@ -116,10 +108,10 @@ export default function MetroEvalPage() {
                 </div>
               ))}
             </dl>
-          </GlassCard>
+          </div>
         </Reveal>
 
-        <Reveal className="studySection">
+        <Reveal className="split">
           <h2>Where it stands</h2>
           <div className="prose">
             <p>

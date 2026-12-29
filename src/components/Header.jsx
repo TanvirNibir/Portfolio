@@ -1,74 +1,84 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
 
-const navItems = [
+const pages = [
   { name: 'Home', path: '/' },
+  { name: 'Projects', path: '/projects' },
   { name: 'About', path: '/about' },
   { name: 'Skills', path: '/skills' },
-  { name: 'Projects', path: '/projects' },
   { name: 'Contact', path: '/contact' },
 ]
 
 export default function Header() {
-  const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
+  const [open, setOpen] = useState(false)
+  const [dark, setDark] = useState(pathname === '/')
+  const [hidden, setHidden] = useState(false)
 
   useEffect(() => setOpen(false), [pathname])
 
+  // Hides on the way down, comes back on the way up, and takes the colour of the section below it.
+  useEffect(() => {
+    let last = window.scrollY
+    const update = () => {
+      const y = window.scrollY
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > 120)
+        last = y
+      }
+      setDark(
+        [...document.querySelectorAll('[data-dark]')].some((section) => {
+          const { top, height } = section.getBoundingClientRect()
+          return top <= 30 && top + height * Number(section.dataset.dark) > 30
+        }),
+      )
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [pathname])
+
+  useEffect(() => {
+    if (!open) return undefined
+    const close = (e) => e.key === 'Escape' && setOpen(false)
+    document.documentElement.dataset.menu = 'open'
+    window.addEventListener('keydown', close)
+    return () => {
+      delete document.documentElement.dataset.menu
+      window.removeEventListener('keydown', close)
+    }
+  }, [open])
+
   return (
-    <header className="header">
-      <div className="headerBar">
-        <Link to="/" className="logo">
+    <>
+      <header
+        className="header"
+        data-tone={dark || open ? 'dark' : 'light'}
+        data-hidden={(hidden && !open) || undefined}
+      >
+        <Link to="/" className="headerName">
           Tanvir Nibir
         </Link>
-        <nav className="nav" aria-label="Main">
-          {navItems.map(({ name, path }) => (
-            <NavLink key={path} to={path} end={path === '/'} className="navLink">
-              {({ isActive }) => (
-                <>
-                  {isActive && (
-                    <motion.span
-                      layoutId="navPill"
-                      className="navPill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    />
-                  )}
-                  <span>{name}</span>
-                </>
-              )}
+        <nav aria-label="Main">
+          {pages.map(({ name, path }) => (
+            <NavLink key={path} to={path} end={path === '/'}>
+              {name}
             </NavLink>
           ))}
         </nav>
-        <button
-          type="button"
-          className="menuButton"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
+        <button type="button" className="menuButton" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? 'Close' : 'Menu'}
         </button>
-      </div>
-      <AnimatePresence>
-        {open && (
-          <motion.nav
-            className="mobileNav"
-            aria-label="Main"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.2 }}
-          >
-            {navItems.map(({ name, path }) => (
-              <NavLink key={path} to={path} end={path === '/'} onClick={() => setOpen(false)}>
-                {name}
-              </NavLink>
-            ))}
-          </motion.nav>
-        )}
-      </AnimatePresence>
-    </header>
+      </header>
+      {open && (
+        <nav className="menu" aria-label="Main">
+          {pages.map(({ name, path }) => (
+            <NavLink key={path} to={path} end={path === '/'} onClick={() => setOpen(false)}>
+              {name}
+            </NavLink>
+          ))}
+        </nav>
+      )}
+    </>
   )
 }

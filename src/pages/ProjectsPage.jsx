@@ -1,27 +1,24 @@
-import PageHead from '@/components/PageHead'
-import ProjectCard from '@/components/ProjectCard'
+import ProjectEntry from '@/components/ProjectEntry'
 import { projects } from '@/data/projects'
 
 export default function ProjectsPage() {
   return (
     <>
-      <PageHead title="Projects">
-        <p>Real screens from the apps themselves. Click one to enlarge it.</p>
-        <ul className="jumpLinks">
-          {projects.map(({ id, name, accent }) => (
+      <header className="pageHead">
+        <h1>Projects</h1>
+        <ul className="index">
+          {projects.map(({ id, name, line, year }) => (
             <li key={id}>
-              <a className="chip" href={`#${id}`} style={{ '--accent': accent }}>
-                {name}
+              <a href={`#${id}`}>
+                <b>{name}</b> <span>{line}</span> <span>{year}</span>
               </a>
             </li>
           ))}
         </ul>
-      </PageHead>
-      <div className="projectList">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </div>
+      </header>
+      {projects.map((project, i) => (
+        <ProjectEntry key={project.id} project={project} eager={i === 0} />
+      ))}
     </>
   )
 }
