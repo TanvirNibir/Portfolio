@@ -7,8 +7,8 @@ import { groundHeight, ramp } from './snow'
 const spotsFor = (tall) => [
   { z: -8.7, aside: 0.55 },
   ...stops.map(({ x, z, side }) => {
-    const at = z + (tall ? 2.7 : 1.9)
-    return { z: at, aside: x - side * (tall ? 0.85 : 2) - pathX(at) }
+    const at = z + (tall ? 1.3 : 1.9)
+    return { z: at, aside: x - side * (tall ? 1.45 : 2) - pathX(at) }
   }),
   { z: -pathEnd - 22, aside: 0 },
 ]

@@ -23,6 +23,7 @@ export default function Header() {
   // Hides on the way down, comes back on the way up, and takes the colour of the section below it.
   useEffect(() => {
     let last = window.scrollY
+    setHidden(false)
     const update = () => {
       const y = window.scrollY
       if (Math.abs(y - last) > 6) {

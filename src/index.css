@@ -1458,6 +1458,10 @@ button {
     padding-bottom: 1.1rem;
   }
 
+  .forest:not([data-light]):not([data-stop='between']) .forestFoot {
+    background: linear-gradient(transparent, rgba(11, 16, 21, 0.9) 45%);
+  }
+
   .stops h2 {
     font-size: 14vw;
   }

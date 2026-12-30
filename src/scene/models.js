@@ -52,6 +52,7 @@ export async function loadFox() {
     item.geometry.computeVertexNormals()
     item.material.roughness = 0.95
     item.material.metalness = 0
+    item.material.color.setScalar(0.82)
     item.frustumCulled = false
   })
   return fox
