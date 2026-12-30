@@ -6,7 +6,7 @@ import { pathEnd, pathX, stops, walkedAt } from './path'
 import { createGround, createSnowfall, driftHeight, groundHeight, ramp } from './snow'
 import { createTrees, plantTrees } from './trees'
 
-const WHITE = new THREE.Color('#f1f2ef')
+const PAGE = new THREE.Color('#0b1015') // the page below; the walk ends in this darkness
 const INK = new THREE.Color('#14181b')
 const PAPER = new THREE.Color('#f3f1ea')
 const EYE = 1.55
@@ -45,7 +45,7 @@ function hideKeys(tall) {
 
 /**
  * The forest of the home page. The visitor holds the torch and walks from project to project.
- * `render(ms, step, pointer)` draws a frame; step 0 is the name, 1 to 6 are the places, 7 is out in the snow.
+ * `render(ms, step, pointer)` draws a frame; step 0 is the name, 1 to 6 are the places, 7 is the dark at the end.
  */
 export async function createForest(canvas, { small, calm, found, onFootstep, onKey }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, powerPreference: 'high-performance' })
@@ -297,9 +297,9 @@ export async function createForest(canvas, { small, calm, found, onFootstep, onK
       current[key] += (wanted[key] - current[key]) * settle
     current.amount += ((wanted.snowing ? 1 : 0.3) - current.amount) * settle
     lookAt(current.height, current.clouds, look)
-    const white = ramp(6.2, 6.9, step)
+    const end = ramp(6.2, 6.9, step)
     sunDirection(current.height, current.azimuth, towardsSun)
-    scene.fog.color.copy(look.fog).lerp(WHITE, 1 - (1 - white) ** 2.2)
+    scene.fog.color.copy(look.fog).lerp(PAGE, end)
     scene.fog.density = THREE.MathUtils.lerp(
       THREE.MathUtils.lerp(0.05, 0.036, look.day),
       0.62,
@@ -309,7 +309,7 @@ export async function createForest(canvas, { small, calm, found, onFootstep, onK
     air.groundColor.copy(look.snow)
     air.intensity = look.fill
     sun.color.copy(look.beam)
-    sun.intensity = look.shine * (1 - white)
+    sun.intensity = look.shine * (1 - end)
     sun.target.position.set(eyeX, 0, -walked - 13)
     sun.position.copy(sun.target.position).addScaledVector(towardsSun, 45)
     sun.shadow.autoUpdate = sun.intensity > 0.02
@@ -323,13 +323,13 @@ export async function createForest(canvas, { small, calm, found, onFootstep, onK
     u.stars.value = look.stars
     u.day.value = look.day
     u.aurora.value = current.aurora
-    u.fade.value = 1 - white
+    u.fade.value = 1 - end
     u.time.value = seconds * (calm ? 0.3 : 1)
     sky.position.copy(camera.position)
 
     torch.position.copy(camera.position).add(scratch.set(0.55, -0.5, 0.1).applyQuaternion(camera.quaternion))
     torch.target.position.copy(camera.position).addScaledVector(aim, 12)
-    torch.intensity = 260 * on * look.torch * (1 - white)
+    torch.intensity = 260 * on * look.torch * (1 - end)
     torch.shadow.autoUpdate = torch.intensity > 1
 
     const s = snowfall.material.uniforms
@@ -340,7 +340,7 @@ export async function createForest(canvas, { small, calm, found, onFootstep, onK
     s.ambient.value = 0.16 + 0.7 * look.day
     s.amount.value = current.amount
     s.wind.value = 0.05 + current.wind * 0.018
-    s.fade.value = 1 - white
+    s.fade.value = 1 - end
 
     nameMaterial.opacity = calm ? (step === 0 ? 1 : 0) : ramp(1.2, 4.5, -name.position.z - walked)
     nameMaterial.color.lerpColors(PAPER, INK, ramp(0.35, 0.75, look.day))
@@ -358,6 +358,8 @@ export async function createForest(canvas, { small, calm, found, onFootstep, onK
       glow.position.copy(place.object.position).add(front)
       glow.intensity = 5 * close * (1 - look.day) * (tall ? 0.6 : 1)
     } else glow.intensity = 0
+
+    for (const item of places) for (const screen of item.screens) screen.color.setScalar(0.74 + 0.26 * look.day)
 
     // Keys glint when the torch passes over them.
     for (const key of keys) {
@@ -381,7 +383,7 @@ export async function createForest(canvas, { small, calm, found, onFootstep, onK
     fox?.update(elapsed / 1000, step, camera, (at) => (1 - ramp(0.1, 0.34, angleTo(at))) * look.torch * on)
     ground.update(renderer)
     renderer.render(scene, camera)
-    return look.day * (1 - white) + white
+    return look.day * (1 - end)
   }
 
   const ray = new THREE.Vector3()

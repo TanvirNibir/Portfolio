@@ -81,7 +81,7 @@ export default function HeadphonesDemo() {
             Math.sin(u * 71 - t * 5) * 0.12
           ctx.lineTo(x, height * (0.24 + 0.52 * k) + wave * height * 0.07 * swell)
         }
-        ctx.strokeStyle = `rgba(216, 57, 26, ${0.12 + 0.3 * Math.sin(k * Math.PI)})`
+        ctx.strokeStyle = `rgba(255, 106, 69, ${0.12 + 0.3 * Math.sin(k * Math.PI)})`
         ctx.lineWidth = 1.2
         ctx.stroke()
       }

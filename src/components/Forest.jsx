@@ -15,11 +15,13 @@ const stops = ['weclean', 'metroeval', 'opensound', 'cafeteria-simulator', 'book
 const STEPS = stops.length + 1
 
 const skies = {
-  Live: null,
   Night: { height: -20, azimuth: 0, clouds: 0, snowing: false, aurora: 0.75 },
+  Live: null,
   Sunrise: { height: 2.2, azimuth: 158, clouds: 0.1, snowing: false, aurora: 0 },
   Day: { height: 14, azimuth: 208, clouds: 0.15, snowing: true, aurora: 0 },
 }
+
+const skyNames = Object.keys(skies)
 
 function readKeys() {
   try {
@@ -41,13 +43,13 @@ export default function Forest() {
   const [stop, setStop] = useState(0) // 0 is the name, 1 to 6 the places, null in between
   const [light, setLight] = useState(false)
   const [out, setOut] = useState(false)
-  const [sky, setSky] = useState('Live')
+  const [sky, setSky] = useState('Night')
   const [weather, setWeather] = useState(null)
   const [keys, setKeys] = useState(readKeys)
   const [news, setNews] = useState(null)
   const [canTilt, setCanTilt] = useState(false)
 
-  // Sky: live, or picked by the visitor.
+  // Sky: starts at night, which is kind to the eyes; the visitor can switch to live or another time.
   useEffect(() => {
     if (state !== 'ready') return undefined
     const update = () => {
@@ -178,8 +180,6 @@ export default function Forest() {
           setOut(step > 6.36)
           const bright = forest.render(ms, step, aim) > 0.55
           setLight(bright)
-          // The header reads this to pick its colour.
-          view.dataset.dark = bright ? '0' : '1'
         })
         setState('ready')
       })
@@ -239,7 +239,6 @@ export default function Forest() {
       className="forest"
       ref={section}
       data-state={state}
-      data-dark="1"
       data-light={light || undefined}
       data-stop={stop ?? 'between'}
       data-out={out || undefined}
@@ -284,7 +283,7 @@ export default function Forest() {
               </button>
             )}
             <div className="skies" role="group" aria-label="Sky">
-              {Object.keys(skies).map((name) => (
+              {skyNames.map((name) => (
                 <button key={name} type="button" aria-pressed={sky === name} onClick={() => setSky(name)}>
                   {name === 'Live' && weather
                     ? `Helsinki now, ${weather.temperature} °C, ${weather.words}`

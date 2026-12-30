@@ -1,10 +1,13 @@
 :root {
-  --night: #0b1015;
-  --snow: #f1f2ef;
-  --ink: #15181a;
-  --soft: #5d6366;
-  --line: rgba(21, 24, 26, 0.18);
+  color-scheme: dark;
+  --page: #0b1015;
+  --panel: #151c22;
+  --text: #e4e3dd;
+  --soft: #929ca3;
+  --ink: #15181a; /* only on the forest in daylight */
+  --line: rgba(228, 227, 221, 0.17);
   --berry: #d8391a;
+  --glow: #ff6a45; /* berry, bright enough for text on the dark page */
   --edge: clamp(1.1rem, 1.7vw, 1.6rem);
   --big: clamp(2rem, 4.3vw, 4.1rem);
 }
@@ -16,7 +19,7 @@
 }
 
 html {
-  background: var(--snow);
+  background: var(--page);
   scroll-padding-top: 4.5rem;
 }
 
@@ -25,7 +28,7 @@ html[data-menu] {
 }
 
 body {
-  color: var(--ink);
+  color: var(--text);
   font-family: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.5;
@@ -111,7 +114,7 @@ button {
   left: 1rem;
   top: 1rem;
   padding: 0.5rem 1rem;
-  background: var(--snow);
+  background: var(--page);
 }
 
 .button {
@@ -148,7 +151,7 @@ button {
 }
 
 .links a:hover {
-  color: var(--berry);
+  color: var(--glow);
 }
 
 /* Header */
@@ -161,7 +164,7 @@ button {
   align-items: center;
   padding: 1.15rem var(--edge);
   view-transition-name: header;
-  background: var(--snow);
+  background: var(--page);
   font-weight: 500;
   transition: translate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -170,8 +173,8 @@ button {
   background: none;
 }
 
-.header[data-tone='dark'] {
-  color: var(--snow);
+.header[data-tone='light'] {
+  color: var(--ink);
 }
 
 .header[data-hidden] {
@@ -234,8 +237,8 @@ button {
   display: grid;
   align-content: end;
   padding: 5rem var(--edge) 2.5rem;
-  background: var(--night);
-  color: var(--snow);
+  background: var(--page);
+  color: var(--text);
 }
 
 .menu a {
@@ -253,9 +256,9 @@ button {
 
 /* Opening scene */
 .forest {
-  --tone: var(--snow);
+  --tone: var(--text);
   height: calc(var(--steps) * 95vh + 100vh);
-  background: var(--night);
+  background: var(--page);
   color: var(--tone);
   user-select: none;
   -webkit-user-select: none;
@@ -263,7 +266,6 @@ button {
 
 .forest[data-light] {
   --tone: var(--ink);
-  background: var(--snow);
 }
 
 .forest[data-over='thing'] {
@@ -492,11 +494,17 @@ button {
 .cover {
   overflow: hidden;
   border-radius: 4px;
-  background: #c9ced2;
+  background: var(--panel);
 }
 
 .cover img {
   width: 100%;
+  filter: brightness(0.68);
+  transition: filter 0.6s;
+}
+
+a:hover .cover img {
+  filter: brightness(0.9);
 }
 
 .cover.isMain {
@@ -653,6 +661,13 @@ button {
   border-top: 1px solid var(--line);
 }
 
+/* App screenshots are bright white, so they are dimmed for the dark page. */
+.browserFrame img,
+.browserFrame video,
+.phone img {
+  filter: brightness(0.82);
+}
+
 /* Things to try */
 .modes {
   display: flex;
@@ -670,12 +685,12 @@ button {
 }
 
 .modes button:hover {
-  color: var(--ink);
+  color: var(--text);
 }
 
 .modes button[aria-pressed='true'] {
-  border-color: var(--berry);
-  color: var(--ink);
+  border-color: var(--glow);
+  color: var(--text);
 }
 
 .gallery,
@@ -683,7 +698,7 @@ button {
 .packet {
   padding: clamp(1.1rem, 2.4vw, 2.2rem);
   border-radius: 4px;
-  background: #e2e5e3;
+  background: var(--panel);
 }
 
 .gallery {
@@ -731,7 +746,7 @@ button {
   box-sizing: content-box;
   padding: 0.6rem;
   border-radius: 3px;
-  background: var(--ink);
+  background: var(--page);
   color: #fff;
 }
 
@@ -745,7 +760,7 @@ button {
   padding: 0;
   border: 0;
   border-radius: 4px;
-  background: var(--night);
+  background: var(--page);
   max-width: min(94vw, 1440px);
   max-height: 92vh;
   overflow: hidden;
@@ -775,7 +790,7 @@ button {
   height: 2.75rem;
   border: 0;
   border-radius: 3px;
-  background: var(--ink);
+  background: var(--page);
   color: #fff;
 }
 
@@ -891,7 +906,7 @@ button {
 }
 
 .frameGroup[data-command] dd {
-  color: var(--berry);
+  color: var(--glow);
 }
 
 /* About */
@@ -935,7 +950,7 @@ button {
 
 .journey a:hover,
 .skills a:hover {
-  color: var(--berry);
+  color: var(--glow);
 }
 
 /* Skills */
@@ -977,10 +992,10 @@ button {
   width: 100%;
   padding: 0.35rem 0 0.7rem;
   border: 0;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--text);
   border-radius: 0;
   background: none;
-  color: var(--ink);
+  color: var(--text);
   font-size: clamp(1.4rem, 2.6vw, 2.4rem);
   line-height: 1.25;
   letter-spacing: -0.035em;
@@ -990,7 +1005,7 @@ button {
 .formFields input:focus,
 .formFields textarea:focus {
   outline: none;
-  border-color: var(--berry);
+  border-color: var(--glow);
   box-shadow: 0 1px 0 var(--berry);
 }
 
@@ -1136,7 +1151,7 @@ button {
   height: clamp(26rem, 58vw, 46rem);
   overflow: hidden;
   border-radius: 4px;
-  background: #e2e5e3;
+  background: var(--panel);
   cursor: grab;
   touch-action: pan-y;
 }
@@ -1184,7 +1199,7 @@ button {
   gap: 1.5rem;
   padding: clamp(1.1rem, 2.4vw, 2.2rem);
   border-radius: 4px;
-  background: #e2e5e3;
+  background: var(--panel);
 }
 
 .cafeteriaTop {
@@ -1300,6 +1315,7 @@ button {
 
 .mailbox img {
   width: 100%;
+  filter: brightness(0.7);
 }
 
 /* The flag goes up when the message is sent. */
@@ -1335,7 +1351,7 @@ button {
   margin-top: clamp(7rem, 14vw, 14rem);
   padding: clamp(2.5rem, 5vw, 5rem) var(--edge) 1.3rem;
   overflow: hidden;
-  background: #e9b593;
+  background: var(--page);
 }
 
 .sunrise {
@@ -1346,6 +1362,7 @@ button {
   max-width: none;
   object-fit: cover;
   object-position: 55% 100%;
+  mask: linear-gradient(transparent, #000 34%);
 }
 
 .closing,
@@ -1388,6 +1405,11 @@ button {
 }
 
 /* Page changes */
+::selection {
+  background: var(--berry);
+  color: #fff;
+}
+
 ::view-transition-old(root) {
   animation: leave 0.3s both;
 }

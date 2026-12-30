@@ -14,7 +14,7 @@ const pages = [
 export default function Header() {
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
-  const [dark, setDark] = useState(pathname === '/')
+  const [light, setLight] = useState(false)
   const [clear, setClear] = useState(pathname === '/')
   const [hidden, setHidden] = useState(false)
 
@@ -32,11 +32,8 @@ export default function Header() {
       }
       const forest = document.querySelector('.forest')
       setClear(Boolean(forest) && forest.getBoundingClientRect().bottom > window.innerHeight * 0.6)
-      setDark(
-        [...document.querySelectorAll('[data-dark]')].some((section) => {
-          const { top, height } = section.getBoundingClientRect()
-          return top <= 30 && top + height * Number(section.dataset.dark) > 30
-        }),
+      setLight(
+        forest?.dataset.light !== undefined && forest.getBoundingClientRect().bottom > window.innerHeight,
       )
     }
     update()
@@ -59,7 +56,7 @@ export default function Header() {
     <>
       <header
         className="header"
-        data-tone={dark || open ? 'dark' : 'light'}
+        data-tone={light && !open ? 'light' : 'dark'}
         data-clear={clear || open || undefined}
         data-hidden={(hidden && !open) || undefined}
       >

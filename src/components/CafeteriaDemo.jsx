@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { animateInView } from '@/lib/animateInView'
 import { createCafeteria, defaults, stationNames } from '@/lib/cafeteria'
 
-const colours = { grill: '#d8391a', vegan: '#3f8f5f', normal: '#2f62b5' }
+const colours = { grill: '#ff6a45', vegan: '#5fc088', normal: '#6d9df0' }
 // Positions as shares of the drawing, for wide and for narrow screens.
 const wide = {
   door: [0.02, 0.5],
@@ -110,10 +110,10 @@ export default function CafeteriaDemo() {
           (station.id === 'self' && !settings.current.selfService) ||
           (station.id === 'coffee' && !settings.current.coffeeBar)
         ctx.globalAlpha = off ? 0.25 : 1
-        ctx.fillStyle = station.queue.length > 8 ? '#d8391a' : '#15181a'
+        ctx.fillStyle = station.queue.length > 8 ? '#ff6a45' : '#e4e3dd'
         const size = slim ? 14 : 20
         ctx.fillRect(x - size / 2, y - size / 2, size, size)
-        ctx.fillStyle = '#15181a'
+        ctx.fillStyle = '#e4e3dd'
         ctx.fillText(stationNames[station.id], x + (slim ? size / 2 : -size / 2), y - size)
         ctx.globalAlpha = 1
       }

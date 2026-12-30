@@ -11,10 +11,10 @@ export async function createHeadphones(canvas) {
   const generator = new THREE.PMREMGenerator(renderer)
   const room = generator.fromScene(new RoomEnvironment(), 0.04).texture
   scene.environment = room
-  scene.environmentIntensity = 0.75
+  scene.environmentIntensity = 1.5
   const key = new THREE.DirectionalLight('#ffe6cc', 2.6)
   key.position.set(3, 4, 4)
-  const rim = new THREE.DirectionalLight('#9fc2ff', 2.2)
+  const rim = new THREE.DirectionalLight('#9fc2ff', 5)
   rim.position.set(-4, 2, -3)
   scene.add(key, rim)
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50)
