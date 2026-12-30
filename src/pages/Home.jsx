@@ -1,9 +1,8 @@
-import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Cover from '@/components/Cover'
 import Facts from '@/components/Facts'
 import Forest from '@/components/Forest'
-import ProjectLink from '@/components/ProjectLink'
+import PageLink from '@/components/PageLink'
 import Statement from '@/components/Statement'
 import { profile, studies } from '@/data/profile'
 import { featured, projects } from '@/data/projects'
@@ -34,19 +33,19 @@ export default function Home() {
         <ul className="work">
           {featured.map((project, i) => (
             <li key={project.id}>
-              <ProjectLink project={project}>
+              <PageLink to={`/projects/${project.id}`}>
                 <Cover project={project} eager={i === 0} />
                 <h2>{project.name}</h2>
                 <p>{project.line}</p>
                 <span>{project.year}</span>
-              </ProjectLink>
+              </PageLink>
             </li>
           ))}
         </ul>
         <p className="workMore">
-          <Link to="/projects" className="button" viewTransition>
+          <PageLink to="/projects" className="button">
             See all {projects.length} projects <ArrowRight size={20} />
-          </Link>
+          </PageLink>
         </p>
       </section>
 

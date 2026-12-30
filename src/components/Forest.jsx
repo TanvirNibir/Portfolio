@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useGo } from '@/lib/useGo'
 import { ArrowDown, ArrowRight, KeyRound } from 'lucide-react'
 import { projects } from '@/data/projects'
 import { animateInView } from '@/lib/animateInView'
 import { fetchAurora, fetchWeather, sunAt } from '@/lib/finland'
 import { sound } from '@/lib/sound'
 import { followTilt, tiltNeedsPermission } from '@/lib/tilt'
+import PageLink from '@/components/PageLink'
 
 // The order of the walk; the places are set out in scene/path.js.
 const stops = ['weclean', 'metroeval', 'opensound', 'cafeteria-simulator', 'bookish', 'coffee-machine'].map(
@@ -35,7 +36,7 @@ export default function Forest() {
   const scene = useRef(null)
   const pointer = useRef({ x: 0.25, y: 0.1, tilt: false })
   const live = useRef({ clouds: 0, snowing: false, wind: 8, aurora: 0 })
-  const navigate = useNavigate()
+  const go = useGo()
   const [state, setState] = useState('loading') // loading, ready or failed
   const [stop, setStop] = useState(0) // 0 is the name, 1 to 6 the places, null in between
   const [light, setLight] = useState(false)
@@ -117,7 +118,7 @@ export default function Forest() {
       if (!forest || inControl(e) || pen?.moved) return
       const found = forest.whatIsAt(...onScreen(e))
       if (found?.key) forest.takeKey(found.key)
-      else if (found?.place) navigate(`/projects/${found.place.id}`, { viewTransition: true })
+      else if (found?.place) go(`/projects/${found.place.id}`)
     }
 
     const tilt = (x, y) => {
@@ -203,7 +204,7 @@ export default function Forest() {
       view.removeEventListener('click', click)
       forest?.dispose()
     }
-  }, [navigate])
+  }, [go])
 
   // The header picks its colour again when the sky changes.
   useEffect(() => {
@@ -266,9 +267,9 @@ export default function Forest() {
               <li key={project.id} data-on={stop === i + 1 || undefined}>
                 <h2>{project.name}</h2>
                 <p>{project.line}</p>
-                <Link to={`/projects/${project.id}`} className="button" viewTransition>
+                <PageLink to={`/projects/${project.id}`} className="button">
                   Open <ArrowRight size={20} aria-hidden="true" />
-                </Link>
+                </PageLink>
               </li>
             ))}
           </ol>
@@ -298,7 +299,8 @@ export default function Forest() {
           {news === 'one' && `Key found. ${stops.length - keys.size} to go.`}
           {news === 'all' && (
             <>
-              All six keys. The northern lights are yours. <Link to="/contact">Tell me you found them</Link>
+              All six keys. The northern lights are yours.{' '}
+              <PageLink to="/contact">Tell me you found them</PageLink>
             </>
           )}
         </p>

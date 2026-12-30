@@ -3,7 +3,7 @@ import CafeteriaDemo from '@/components/CafeteriaDemo'
 import Cover from '@/components/Cover'
 import HeadphonesDemo from '@/components/HeadphonesDemo'
 import MetroEvalStory from '@/components/MetroEvalStory'
-import ProjectLink from '@/components/ProjectLink'
+import PageLink from '@/components/PageLink'
 import Reveal from '@/components/Reveal'
 import ScreenGallery from '@/components/ScreenGallery'
 import Stories from '@/components/Stories'
@@ -78,11 +78,11 @@ export default function ProjectPage() {
       )}
       {id === 'metroeval' && <MetroEvalStory />}
 
-      <ProjectLink project={next} className="nextProject">
+      <PageLink to={`/projects/${next.id}`} className="nextProject">
         <p>Next project</p>
         <h2>{next.name}</h2>
         <Cover project={next} />
-      </ProjectLink>
+      </PageLink>
     </article>
   )
 }

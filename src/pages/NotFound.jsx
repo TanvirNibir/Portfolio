@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import PageLink from '@/components/PageLink'
 
 export default function NotFound() {
   return (
@@ -6,9 +6,9 @@ export default function NotFound() {
       <h1>Page not found</h1>
       <p>The address may be mistyped, or the page has moved.</p>
       <p>
-        <Link to="/" className="button">
+        <PageLink to="/" className="button">
           Go to the home page
-        </Link>
+        </PageLink>
       </p>
     </header>
   )

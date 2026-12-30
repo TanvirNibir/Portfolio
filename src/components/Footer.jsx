@@ -1,9 +1,10 @@
 import { useRef } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import LocalTime from './LocalTime'
 import { profile } from '@/data/profile'
+import PageLink from '@/components/PageLink'
 
 /** Every page ends in the forest again, at sunrise. */
 export default function Footer() {
@@ -30,9 +31,9 @@ export default function Footer() {
       {!pathname.startsWith('/contact') && (
         <div className="closing">
           <h2>I’m looking for an internship. If your team builds apps, I’d like to hear from you.</h2>
-          <Link to="/contact" className="button" viewTransition>
+          <PageLink to="/contact" className="button">
             Write to me <ArrowRight size={20} />
-          </Link>
+          </PageLink>
         </div>
       )}
       <div className="footerEnd">

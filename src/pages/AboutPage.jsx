@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom'
 import Facts from '@/components/Facts'
 import Reveal from '@/components/Reveal'
 import { profile, studies } from '@/data/profile'
 import { journey } from '@/data/journey'
+import PageLink from '@/components/PageLink'
 
 const education = [
   ...studies.courses.map(({ title, items }) => ({ label: title, items })),
@@ -50,7 +50,7 @@ export default function AboutPage() {
             <a href={profile.cv} target="_blank" rel="noopener noreferrer">
               Read my CV
             </a>
-            <Link to="/contact">Write to me</Link>
+            <PageLink to="/contact">Write to me</PageLink>
           </p>
           <Reveal>
             <img
@@ -72,13 +72,7 @@ export default function AboutPage() {
               <span>{date}</span>
               <div>
                 <h3>
-                  {project || link ? (
-                    <Link viewTransition to={link ?? `/projects/${project}`}>
-                      {title}
-                    </Link>
-                  ) : (
-                    title
-                  )}
+                  {project || link ? <PageLink to={link ?? `/projects/${project}`}>{title}</PageLink> : title}
                 </h3>
                 <p>{text}</p>
               </div>

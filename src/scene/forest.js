@@ -398,7 +398,7 @@ export async function createForest(canvas, { small, calm, found, onFootstep, onK
       if (!key.object?.visible || key.taken) continue
       scratch.copy(key.object.position).sub(camera.position)
       scratch.y -= 0.2
-      if (scratch.length() < 12 && ray.angleTo(scratch) < (small ? 0.075 : 0.045)) return { key }
+      if (scratch.length() < 12 && ray.angleTo(scratch) < (small ? 0.1 : 0.075)) return { key }
     }
     const line = new THREE.Ray(camera.position, ray)
     for (const place of places) {

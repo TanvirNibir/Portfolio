@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import SoundToggle from './SoundToggle'
+import PageLink from '@/components/PageLink'
 
 const pages = [
   { name: 'Home', path: '/' },
@@ -61,14 +62,14 @@ export default function Header() {
         data-clear={clear || open || undefined}
         data-hidden={(hidden && !open) || undefined}
       >
-        <Link to="/" className="headerName" viewTransition>
+        <PageLink to="/" className="headerName">
           Tanvir Nibir
-        </Link>
+        </PageLink>
         <nav aria-label="Main">
           {pages.map(({ name, path }) => (
-            <NavLink key={path} to={path} end={path === '/'} viewTransition>
+            <PageLink key={path} to={path} end={path === '/'}>
               {name}
-            </NavLink>
+            </PageLink>
           ))}
         </nav>
         <SoundToggle />
@@ -79,9 +80,9 @@ export default function Header() {
       {open && (
         <nav className="menu" aria-label="Main">
           {pages.map(({ name, path }) => (
-            <NavLink key={path} to={path} end={path === '/'} viewTransition onClick={() => setOpen(false)}>
+            <PageLink key={path} to={path} end={path === '/'} onClick={() => setOpen(false)}>
               {name}
-            </NavLink>
+            </PageLink>
           ))}
         </nav>
       )}

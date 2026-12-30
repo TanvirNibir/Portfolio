@@ -499,9 +499,7 @@ button {
   width: 100%;
 }
 
-.cover.isMain,
-.work a[data-opening] .cover,
-.nextProject[data-opening] .cover {
+.cover.isMain {
   view-transition-name: cover;
 }
 

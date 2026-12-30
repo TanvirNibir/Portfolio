@@ -1,7 +1,7 @@
-import { Link } from 'react-router-dom'
 import SkillPeek from '@/components/SkillPeek'
 import { projects } from '@/data/projects'
 import { skillGroups } from '@/data/skills'
+import PageLink from '@/components/PageLink'
 
 const nameOf = Object.fromEntries(projects.map((p) => [p.id, p.name]))
 
@@ -22,9 +22,9 @@ export default function SkillsPage() {
                 <h3>{skill.name}</h3>
                 <p>
                   {skill.in.map((id) => (
-                    <Link key={id} data-peek={id} viewTransition to={`/projects/${id}`}>
+                    <PageLink key={id} data-peek={id} to={`/projects/${id}`}>
                       {nameOf[id]}
-                    </Link>
+                    </PageLink>
                   ))}
                 </p>
               </li>
