@@ -1,15 +1,15 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 
-/** Project picture that drifts a little inside its frame while the page scrolls. */
-export default function Cover({ project, eager = false }) {
+/** Project picture that drifts a little inside its frame while the page scrolls. `named` marks the big one on its page. */
+export default function Cover({ project, eager = false, named = false }) {
   const ref = useRef(null)
   const still = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], ['-5%', '5%'])
 
   return (
-    <div className="cover" ref={ref}>
+    <div className={named ? 'cover isMain' : 'cover'} ref={ref}>
       <motion.img
         src={`/images/covers/${project.cover}`}
         srcSet={`/images/covers/small/${project.cover} 900w, /images/covers/${project.cover} 1800w`}

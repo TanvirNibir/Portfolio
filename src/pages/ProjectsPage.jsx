@@ -1,4 +1,5 @@
-import ProjectEntry from '@/components/ProjectEntry'
+import Cover from '@/components/Cover'
+import ProjectLink from '@/components/ProjectLink'
 import { projects } from '@/data/projects'
 
 export default function ProjectsPage() {
@@ -6,19 +7,19 @@ export default function ProjectsPage() {
     <>
       <header className="pageHead">
         <h1>Projects</h1>
-        <ul className="index">
-          {projects.map(({ id, name, line, year }) => (
-            <li key={id}>
-              <a href={`#${id}`}>
-                <b>{name}</b> <span>{line}</span> <span>{year}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
       </header>
-      {projects.map((project, i) => (
-        <ProjectEntry key={project.id} project={project} eager={i === 0} />
-      ))}
+      <ul className="work">
+        {projects.map((project, i) => (
+          <li key={project.id}>
+            <ProjectLink project={project}>
+              <Cover project={project} eager={i < 2} />
+              <h2>{project.name}</h2>
+              <p>{project.line}</p>
+              <span>{project.year}</span>
+            </ProjectLink>
+          </li>
+        ))}
+      </ul>
     </>
   )
 }

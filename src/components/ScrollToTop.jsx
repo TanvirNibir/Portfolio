@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { notFound, pages } from '@/data/pages'
 
@@ -10,7 +10,8 @@ export default function ScrollToTop() {
     document.title = (pages[pathname.replace(/(.)\/$/, '$1')] ?? notFound).title
   }, [pathname])
 
-  useEffect(() => {
+  // Before the browser paints, so page transitions show the new page from the top.
+  useLayoutEffect(() => {
     const target = hash && document.getElementById(hash.slice(1))
     if (target) target.scrollIntoView()
     else window.scrollTo(0, 0)

@@ -71,7 +71,15 @@ export default function AboutPage() {
             <li key={title}>
               <span>{date}</span>
               <div>
-                <h3>{project || link ? <Link to={link ?? `/projects#${project}`}>{title}</Link> : title}</h3>
+                <h3>
+                  {project || link ? (
+                    <Link viewTransition to={link ?? `/projects/${project}`}>
+                      {title}
+                    </Link>
+                  ) : (
+                    title
+                  )}
+                </h3>
                 <p>{text}</p>
               </div>
             </li>

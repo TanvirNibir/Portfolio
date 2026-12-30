@@ -24,6 +24,20 @@ export const projects = [
       'Manager, supervisor and worker roles, checked on the server',
       'English and Finnish, in light and dark',
     ],
+    story: [
+      {
+        title: 'Offline is normal',
+        text: 'Ticked tasks, orders and key check-outs wait on the phone and are sent in order once it is back online. Each one carries its own id, so sending it twice never acts twice.',
+      },
+      {
+        title: 'The server has the last word',
+        text: 'The app hides what a role can’t do, but the server checks every request anyway. It also refuses a shift that overlaps another one of the same person.',
+      },
+      {
+        title: 'Keys you can scan',
+        text: 'Every key set carries an NFC sticker. One scan checks it out, returns it or looks it up, and sets that don’t come back after the shift are flagged.',
+      },
+    ],
     tech: ['Kotlin Multiplatform', 'Compose', 'Ktor', 'Retrofit', 'NFC', 'Go', 'PostgreSQL', 'Docker'],
     code: 'https://github.com/Juan-Valen/facility-management-app/tree/Tanvir-Extra-Features-All-fixed',
   },
@@ -45,7 +59,6 @@ export const projects = [
     ],
     tech: ['React', 'Flask', 'MongoDB', 'Google Gemini', 'Docker'],
     code: 'https://github.com/TanvirNibir/MetroEval',
-    caseStudy: '/projects/metroeval',
     screens: [
       {
         label: 'Feedback',
@@ -103,11 +116,26 @@ export const projects = [
     ],
     status:
       'In development. The protocol, Android transport and domain layers are written; the app screens come next.',
+    story: [
+      {
+        title: 'Every claim names its evidence',
+        text: 'I recorded Sony’s own app controlling my headphones and got 656 messages. The checksum rule I worked out holds for all 656.',
+      },
+      {
+        title: 'Some bytes are in disguise',
+        text: 'Three values mark where a message starts and ends. When one of them turns up inside a message, it is swapped for a pair of others. The checksums only add up once you undo that.',
+      },
+      {
+        title: 'What I don’t know is written down',
+        text: 'Fields I can’t explain yet are marked as open in the notes. Nothing is guessed.',
+      },
+    ],
     tech: ['Kotlin Multiplatform', 'Compose', 'Coroutines', 'Bluetooth RFCOMM', 'GitHub Actions'],
     code: 'https://github.com/TanvirNibir/opensound',
   },
   {
     id: 'cafeteria-simulator',
+    visual: 'cafeteria',
     name: 'Cafeteria Simulator',
     year: 2025,
     line: 'Where lunch queues build up',

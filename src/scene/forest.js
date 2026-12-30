@@ -1,45 +1,17 @@
 import * as THREE from 'three'
-import { seededRandom } from '@/lib/random'
+import { createFox } from './fox'
+import { createSky, emptyLook, lookAt, sunDirection } from './light'
+import { disposeObject, loadModel } from './models'
+import { pathEnd, pathX, stops, walkedAt } from './path'
+import { createGround, createSnowfall, driftHeight, groundHeight, ramp } from './snow'
+import { createTrees, plantTrees } from './trees'
 
-const NIGHT = new THREE.Color('#0b1015')
 const WHITE = new THREE.Color('#f1f2ef')
-const WALK = 24 // metres walked while the section scrolls by
-
-const mix = (a, b, t) => a + (b - a) * t
-const ramp = (from, to, x) => {
-  const t = Math.min(1, Math.max(0, (x - from) / (to - from)))
-  return t * t * (3 - 2 * t)
-}
-
-/** A slightly crooked trunk that flares out at the root. */
-function trunkGeometry(seed) {
-  const random = seededRandom(seed)
-  const geometry = new THREE.CylinderGeometry(0.62, 1, 26, 20, 80, true)
-  const position = geometry.attributes.position
-  const [bend, phase, lean] = [0.7 + random() * 0.9, random() * 6, (random() - 0.5) * 3.2]
-  for (let i = 0; i < position.count; i++) {
-    const y = position.getY(i) + 13
-    const angle = Math.atan2(position.getZ(i), position.getX(i))
-    const flare = 1 + 0.55 * Math.exp(-y * 2.6) * (1 + 0.35 * Math.sin(angle * 4 + phase))
-    const lump = 1 + 0.035 * Math.sin(angle * 3 + y * 1.7 + phase)
-    position.setXYZ(
-      i,
-      position.getX(i) * flare * lump +
-        bend * (Math.sin(y * 0.55 + phase) - Math.sin(phase)) +
-        lean * y * 0.12,
-      y,
-      position.getZ(i) * flare * lump + bend * (Math.cos(y * 0.42 + phase) - Math.cos(phase)),
-    )
-  }
-  geometry.computeVertexNormals()
-  return geometry
-}
-
-const groundHeight = (x, z) =>
-  0.16 * Math.sin(x * 0.42 + z * 0.23) +
-  0.1 * Math.sin(x * 0.9 - z * 0.61 + 2) +
-  0.05 * Math.sin(x * 2.1 + z * 1.7) +
-  0.2 * ramp(1.2, 4.5, Math.abs(x))
+const INK = new THREE.Color('#14181b')
+const PAPER = new THREE.Color('#f3f1ea')
+const EYE = 1.55
+const ASIDE = 0.19 // on wide screens an object stands this far right of the middle, in radians
+const videos = { metroeval: 'metroeval-demo.mp4', 'cafeteria-simulator': 'cafeteria-run.mp4' }
 
 function drawName(lines) {
   const canvas = document.createElement('canvas')
@@ -58,85 +30,24 @@ function drawName(lines) {
   return canvas
 }
 
-function createSnow(count) {
-  const random = seededRandom(91)
-  const position = new Float32Array(count * 3)
-  const seed = new Float32Array(count)
-  for (let i = 0; i < count; i++) {
-    position.set([(random() - 0.5) * 18, random() * 8, -random() * 22], i * 3)
-    seed[i] = random()
-  }
-  const geometry = new THREE.BufferGeometry()
-  geometry.setAttribute('position', new THREE.BufferAttribute(position, 3))
-  geometry.setAttribute('seed', new THREE.BufferAttribute(seed, 1))
-  const material = new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    uniforms: {
-      time: { value: 0 },
-      eye: { value: 0 },
-      scale: { value: 1 },
-      torch: { value: new THREE.Vector3() },
-      fade: { value: 1 },
-    },
-    vertexShader: `
-      attribute float seed;
-      uniform float time, eye, scale;
-      uniform vec3 torch;
-      varying float light;
-      void main() {
-        vec3 p = position;
-        p.y = mod(p.y - time * (0.45 + seed * 0.5), 8.0) - 0.4;
-        p.x += sin(time * (0.4 + seed * 0.6) + seed * 40.0) * 0.35 + mod(time * 0.12, 18.0);
-        p.x = mod(p.x + 9.0, 18.0) - 9.0;
-        p.z = eye - mod(eye - p.z, 22.0);
-        vec4 view = viewMatrix * vec4(p, 1.0);
-        gl_Position = projectionMatrix * view;
-        gl_PointSize = scale * (0.010 + 0.016 * seed) / max(0.6, -view.z);
-        float beam = smoothstep(0.86, 0.985, dot(normalize(p - cameraPosition), torch));
-        light = (0.16 + 0.95 * beam) * smoothstep(0.7, 2.0, -view.z) * exp(view.z * 0.09);
-      }`,
-    fragmentShader: `
-      uniform float fade;
-      varying float light;
-      void main() {
-        float d = length(gl_PointCoord - 0.5);
-        gl_FragColor = vec4(0.93, 0.95, 1.0, smoothstep(0.5, 0.1, d) * light * fade);
-      }`,
+/** One key per place, hanging on a trunk where the torch can find it. */
+function hideKeys(tall) {
+  return stops.map((stop, i) => {
+    const from = { x: pathX(-stop.stand), z: -stop.stand }
+    const toObject = Math.atan2(stop.x - from.x, from.z - stop.z)
+    // Wide screens: on the free side, above the title. Phones: at the edge of the picture.
+    const angle = toObject - (tall ? stop.side * (0.185 + (i % 2) * 0.02) : ASIDE + 0.3 + (i % 3) * 0.06)
+    const distance = tall ? 5.4 : 5.9 + (i % 2) * 0.9
+    const trunk = [from.x + Math.sin(angle) * distance, from.z - Math.cos(angle) * distance, 0.13, true]
+    return { id: stop.id, from, trunk, height: (tall ? 2.25 : 1.95) + (i % 3) * 0.22, angle }
   })
-  const points = new THREE.Points(geometry, material)
-  points.frustumCulled = false
-  return points
-}
-
-/** Pale light at the end of the path, which turns the far trunks into silhouettes. */
-function createGlow() {
-  const material = new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    fog: false,
-    uniforms: { fade: { value: 1 } },
-    vertexShader:
-      'varying vec2 at; void main() { at = uv - 0.5; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: `
-      uniform float fade;
-      varying vec2 at;
-      void main() {
-        float glow = exp(-dot(at * vec2(3.4, 5.6), at * vec2(3.4, 5.6)));
-        float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
-        gl_FragColor = vec4(0.60, 0.70, 0.80, glow * 0.62 * fade + grain / 120.0);
-      }`,
-  })
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(110, 60), material)
-  glow.renderOrder = -1
-  return glow
 }
 
 /**
- * Birch forest at night. The visitor's cursor holds the torch.
- * `render(ms, progress, pointer)` draws one frame; progress runs from 0 (outside) to 1 (whiteout).
+ * The forest of the home page. The visitor holds the torch and walks from project to project.
+ * `render(ms, step, pointer)` draws a frame; step 0 is the name, 1 to 6 are the places, 7 is out in the snow.
  */
-export async function createForest(canvas, { small, calm }) {
+export async function createForest(canvas, { small, calm, found, onFootstep, onKey }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, powerPreference: 'high-performance' })
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.15
@@ -153,87 +64,32 @@ export async function createForest(canvas, { small, calm }) {
   for (const texture of [bark, snowBump]) texture.wrapS = texture.wrapT = THREE.RepeatWrapping
   bark.repeat.set(1, 12)
   bark.anisotropy = 4
-  snowBump.repeat.set(17, 21)
+  snowBump.repeat.set(17, 43)
 
   const scene = new THREE.Scene()
-  scene.fog = new THREE.FogExp2(NIGHT.clone(), 0.05)
-  scene.background = NIGHT.clone()
-  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 120)
+  scene.fog = new THREE.FogExp2('#0b1015', 0.05)
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200)
+  const tall = canvas.clientWidth < canvas.clientHeight * 0.9
 
-  const barkMaterial = new THREE.MeshStandardMaterial({
-    map: bark,
-    bumpMap: bark,
-    bumpScale: 2.2,
-    roughness: 0.82,
-  })
-  const random = seededRandom(17)
-  const spots = [
-    // Placed by hand: these frame the name, and two of them stand in front of it.
-    [-2.55, -4.6, 0.17],
-    [2.95, -5.6, 0.2],
-    [-0.62, -8.2, 0.12],
-    [4.6, -3.9, 0.21],
-    [-4.9, -6.5, 0.2],
-    [1.55, -8.6, 0.1],
-    [-3.4, -11.5, 0.19],
-    [3.6, -12.4, 0.17],
-  ]
-  const wanted = small ? 110 : 190
-  while (spots.length < wanted) {
-    const z = -13 - random() * 50
-    const x = (random() - 0.5) * (16 + -z * 0.62)
-    if (Math.abs(x) < 1.35 && z > -46) continue
-    if (spots.some(([sx, sz]) => Math.hypot(sx - x, sz - z) < 1.15)) continue
-    spots.push([x, z, 0.09 + random() * 0.13])
-  }
-  const matrix = new THREE.Matrix4()
-  const turn = new THREE.Quaternion()
-  const up = new THREE.Vector3(0, 1, 0)
-  const variants = [3, 8, 21, 34]
-  variants.forEach((seed, v) => {
-    const group = spots.filter((_, i) => i % variants.length === v)
-    const mesh = new THREE.InstancedMesh(trunkGeometry(seed), barkMaterial, group.length)
-    group.forEach(([x, z, radius], i) => {
-      turn.setFromAxisAngle(up, random() * Math.PI * 2)
-      matrix.compose(
-        new THREE.Vector3(x, groundHeight(x, z) - 0.25, z),
-        turn,
-        new THREE.Vector3(radius, 1, radius),
-      )
-      mesh.setMatrixAt(i, matrix)
-    })
-    mesh.castShadow = mesh.receiveShadow = true
-    mesh.frustumCulled = false
-    scene.add(mesh)
-  })
+  const keys = hideKeys(tall)
+  const spots = plantTrees(small ? 210 : 360, keys)
+  const drift = driftHeight(spots)
+  scene.add(createTrees(spots, bark, small))
+  const ground = createGround({ bump: snowBump, drift, small })
+  scene.add(ground.mesh)
+  const sky = createSky()
+  const snowfall = createSnowfall(small ? 1100 : 2400)
+  scene.add(sky, snowfall)
 
-  const snowMaterial = new THREE.MeshStandardMaterial({
-    color: '#e6ebf0',
-    roughness: 0.95,
-    bumpMap: snowBump,
-    bumpScale: 0.55,
-  })
-  const detail = small ? 0.4 : 0.25
-  const groundGeometry = new THREE.PlaneGeometry(46, 72, 46 / detail, 72 / detail)
-    .rotateX(-Math.PI / 2)
-    .translate(0, 0, -32)
-  const vertices = groundGeometry.attributes.position
-  for (let i = 0; i < vertices.count; i++) {
-    const [x, z] = [vertices.getX(i), vertices.getZ(i)]
-    let y = groundHeight(x, z)
-    // Snow drifts up against the trunks.
-    for (const [sx, sz, radius] of spots) {
-      const distance = ((x - sx) ** 2 + (z - sz) ** 2) / (0.12 + radius * 2.2) ** 2
-      if (distance < 6) y += (0.1 + radius * 0.7) * Math.exp(-distance)
-    }
-    vertices.setY(i, y)
-  }
-  groundGeometry.computeVertexNormals()
-  const ground = new THREE.Mesh(groundGeometry, snowMaterial)
-  ground.receiveShadow = true
-  scene.add(ground)
-
-  scene.add(new THREE.HemisphereLight('#8296aa', '#20262d', 0.36))
+  const air = new THREE.HemisphereLight('#fff', '#fff', 0.4)
+  const sun = new THREE.DirectionalLight('#fff', 0)
+  sun.castShadow = true
+  sun.shadow.mapSize.setScalar(small ? 1024 : 2048)
+  sun.shadow.camera.left = sun.shadow.camera.bottom = -20
+  sun.shadow.camera.right = sun.shadow.camera.top = 20
+  sun.shadow.camera.far = 90
+  sun.shadow.bias = -0.0012
+  sun.shadow.normalBias = 0.05
   const torch = new THREE.SpotLight('#ffe9cf', 0, 34, 0.36, 0.75, 1.35)
   torch.castShadow = true
   torch.shadow.mapSize.setScalar(small ? 512 : 1024)
@@ -241,20 +97,88 @@ export async function createForest(canvas, { small, calm }) {
   torch.shadow.bias = -0.0008
   torch.shadow.normalBias = 0.03
   torch.shadow.radius = 5
-  scene.add(torch, torch.target)
+  // The screens throw some light on the snow in front of them.
+  const glow = new THREE.PointLight('#dfe9ff', 0, 9, 1.6)
+  scene.add(air, sun, sun.target, torch, torch.target, glow)
 
-  const glow = createGlow()
-  const snow = createSnow(small ? 700 : 1500)
-  scene.add(glow, snow)
-
-  const nameMaterial = new THREE.MeshBasicMaterial({
-    transparent: true,
-    fog: false,
-    toneMapped: false,
-    color: '#f3f1ea',
-  })
+  const nameMaterial = new THREE.MeshBasicMaterial({ transparent: true, fog: false, toneMapped: false })
   const name = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), nameMaterial)
   scene.add(name)
+
+  // Objects, keys and the fox arrive after the first frame.
+  const places = stops.map((stop) => ({ ...stop, object: null, screens: [], video: null }))
+  let fox
+  let gone = false
+  const keep = (thing) => {
+    if (gone) disposeObject(thing)
+    else scene.add(thing)
+  }
+  const loadFoxNow = async () => {
+    fox = await createFox(ground, tall)
+    keep(fox.group)
+  }
+  const loadKeys = async () => {
+    const { object } = await loadModel('key')
+    for (const key of keys) {
+      const back = new THREE.Vector2(key.from.x - key.trunk[0], key.from.z - key.trunk[1]).normalize()
+      key.object = object.clone()
+      key.object.traverse((item) => {
+        if (!item.isMesh) return
+        item.material = item.material.clone()
+        item.material.emissive.set('#ffb648')
+        item.material.emissiveIntensity = 0
+      })
+      key.object.scale.setScalar(0.72)
+      key.object.position.set(
+        key.trunk[0] + back.x * 0.24,
+        groundHeight(key.trunk[0], key.trunk[1]) + key.height,
+        key.trunk[1] + back.y * 0.24,
+      )
+      key.object.rotation.y = Math.atan2(back.x, back.y)
+      key.object.visible = !found.has(key.id)
+      keep(key.object)
+    }
+  }
+  const loadPlace = async (place) => {
+    const { object, screens } = await loadModel(place.id)
+    place.object = object
+    place.screens = screens
+    object.scale.setScalar(tall ? 0.7 : 1)
+    object.position.set(place.x, groundHeight(place.x, place.z) - 0.03, place.z)
+    // Objects are modelled facing +z, towards the visitor.
+    object.rotation.y = Math.atan2(pathX(-place.stand) - place.x, 7.2) * 0.75 + place.turn * 0.35
+    keep(object)
+  }
+  const load = (what) => what.catch((error) => console.warn('Part of the forest is missing:', error.message))
+  // One after the other, in the order they are met.
+  load(loadFoxNow())
+    .then(() => load(loadKeys()))
+    .then(async () => {
+      for (const place of places) if (!gone) await load(loadPlace(place))
+    })
+
+  const showVideo = (place, near) => {
+    if (!videos[place.id] || !place.screens.length || calm) return
+    if (near && !place.video) {
+      const video = document.createElement('video')
+      Object.assign(video, {
+        src: `/images/projects/${videos[place.id]}`,
+        muted: true,
+        loop: true,
+        playsInline: true,
+      })
+      place.video = video
+      place.still = place.screens[0].map
+      const texture = new THREE.VideoTexture(video)
+      texture.flipY = false
+      texture.colorSpace = THREE.SRGBColorSpace
+      video.addEventListener('playing', () => {
+        place.screens[0].map = texture
+      })
+    }
+    if (near) place.video?.play().catch(() => {})
+    else place.video?.pause()
+  }
 
   let ratio = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.6)
   let stacked = null
@@ -266,11 +190,11 @@ export async function createForest(canvas, { small, calm }) {
     camera.aspect = width / height
     camera.fov = camera.aspect < 0.8 ? 52 : 40
     camera.updateProjectionMatrix()
-    const tall = camera.aspect < 0.9
-    if (tall !== stacked) {
-      stacked = tall
+    const narrow = camera.aspect < 0.9
+    if (narrow !== stacked) {
+      stacked = narrow
       nameMaterial.map?.dispose()
-      const picture = drawName(tall ? ['Tanvir', 'Nibir'] : ['Tanvir Nibir'])
+      const picture = drawName(narrow ? ['Tanvir', 'Nibir'] : ['Tanvir Nibir'])
       const texture = new THREE.CanvasTexture(picture)
       texture.colorSpace = THREE.SRGBColorSpace
       texture.anisotropy = 4
@@ -279,28 +203,43 @@ export async function createForest(canvas, { small, calm }) {
       name.userData.shape = picture.width / picture.height
     }
     // On phones the name stands closer, in front of the thin birches that would hide a letter.
-    const nameDistance = tall ? 7.4 : 10
+    const nameDistance = narrow ? 7.4 : 10
     const viewHeight = 2 * nameDistance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
-    const nameWidth = viewHeight * (tall ? camera.aspect * 0.82 : Math.min(camera.aspect, 1.6) * 0.8)
+    const nameWidth = viewHeight * (narrow ? camera.aspect * 0.82 : Math.min(camera.aspect, 1.6) * 0.8)
     name.scale.set(nameWidth, nameWidth / name.userData.shape, 1)
-    name.position.set(0, 1.55 + viewHeight * (tall ? 0.17 : 0.1), -nameDistance)
-    snow.material.uniforms.scale.value = height * ratio * 1.35
+    name.position.set(0, EYE + viewHeight * (narrow ? 0.17 : 0.1), -nameDistance)
+    snowfall.material.uniforms.scale.value = height * ratio * 1.35
   }
   resize()
 
+  // Sky. `sky` can be changed at any time and is blended in.
+  const wanted = { height: -30, azimuth: 180, clouds: 0, snowing: false, wind: 8, aurora: 0 }
+  const current = { ...wanted, amount: 0.35 }
+  const look = emptyLook()
+  let skyKnown = false
+
   const aim = new THREE.Vector3(0, 0, -1)
   const wish = new THREE.Vector3()
-  const look = { x: 0, y: 0 }
+  const pan = { x: 0, y: 0 }
+  const scratch = new THREE.Vector3()
+  const towardsSun = new THREE.Vector3()
   let walked = 0
+  let furthest = 0.6
+  let foot = 1
   let switchedOn = 0
   let last = 0
   let slow = 0
+  let pressed = null
+  let seconds = 0
 
-  const render = (ms, progress, pointer) => {
+  const angleTo = (point) => aim.angleTo(scratch.copy(point).sub(camera.position))
+
+  const render = (ms, scrolled, pointer) => {
     const elapsed = last ? Math.min(100, ms - last) : 16
     last = ms
+    seconds += elapsed / 1000
     const ease = 1 - Math.exp(-elapsed / 220)
-    const t = ms / 1000
+    const step = calm ? Math.round(scrolled) : scrolled
 
     // Lower the resolution if the device can't keep up.
     slow = elapsed > 30 ? slow + 1 : Math.max(0, slow - 1)
@@ -310,51 +249,210 @@ export async function createForest(canvas, { small, calm }) {
       resize()
     }
 
-    walked += (progress - walked) * (calm ? 1 : ease * 1.3)
-    look.x += (pointer.x - look.x) * ease
-    look.y += (pointer.y - look.y) * ease
-    const eye = -(calm ? 0 : WALK * walked ** 1.25)
-    const sway = calm ? 0 : Math.sin(t * 0.6) * 0.012
-    camera.position.set(look.x * (stacked ? 0.06 : 0.2), 1.55 + sway, eye)
-    camera.rotation.set(look.y * 0.02 + 0.03, -look.x * (stacked ? 0.015 : 0.045), 0)
+    const goal = walkedAt(step)
+    walked = calm || Math.abs(goal - walked) > 34 ? goal : walked + (goal - walked) * ease * 1.2
+    pan.x += (pointer.x - pan.x) * ease
+    pan.y += (pointer.y - pan.y) * ease
+
+    // Look towards the object of the nearest place.
+    const nearest = Math.min(places.length, Math.max(1, Math.round(step)))
+    const place = places[nearest - 1]
+    const eyeX = pathX(-walked)
+    const close = 1 - ramp(3, 8.5, Math.abs(walked - place.stand))
+    const past = ramp(3.5, 7.5, walked - place.stand)
+    const toPlace = Math.atan2(place.x - eyeX, walked + place.z < -0.5 ? -place.z - walked : 0.5)
+    const along = Math.atan2(pathX(-walked - 6) - eyeX, 6)
+    const yaw = along + (toPlace - (stacked ? 0 : ASIDE) - along) * close * (1 - past)
+    const swing = stacked ? (pointer.tilt ? 0.3 : 0.03) : 0.06
+    const sway = calm ? 0 : Math.sin(walked * 4.4) * 0.018
+    camera.position.set(
+      eyeX + pan.x * (stacked ? 0.05 : 0.18),
+      EYE + groundHeight(eyeX, -walked) * 0.6 + sway,
+      -walked,
+    )
+    camera.rotation.set(0.03 + pan.y * 0.03 - close * (stacked ? 0.13 : 0.02), -yaw - pan.x * swing, 0, 'YXZ')
     camera.updateMatrixWorld()
 
     const reach = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
     wish
-      .set(look.x * reach * camera.aspect, look.y * reach, -1)
+      .set(pan.x * reach * camera.aspect, pan.y * reach, -1)
       .normalize()
       .applyQuaternion(camera.quaternion)
     aim.lerp(wish, calm ? 1 : ease).normalize()
-    switchedOn += elapsed / 1000
+    if (step < 0.5 && walked < 1) switchedOn += elapsed / 1000
+    else switchedOn = 9
     const on = calm ? 1 : ramp(0.35, 0.5, switchedOn) * (switchedOn > 0.62 && switchedOn < 0.7 ? 0.25 : 1)
-    const day = ramp(0.5, 0.94, walked)
-    torch.position.copy(camera.position).add(new THREE.Vector3(0.55, -0.5, 0.1))
+
+    // Footprints, left and right.
+    if (!calm && walked > furthest + 0.62) {
+      furthest = walked
+      foot = -foot
+      ground.press(eyeX + foot * 0.15, -walked - 0.1, 0.15, 0.36, 0, 1)
+      onFootstep?.()
+    }
+
+    // Sky and weather
+    const settle = skyKnown ? 1 - Math.exp(-elapsed / 700) : 1
+    for (const key of ['height', 'azimuth', 'clouds', 'wind', 'aurora'])
+      current[key] += (wanted[key] - current[key]) * settle
+    current.amount += ((wanted.snowing ? 1 : 0.3) - current.amount) * settle
+    lookAt(current.height, current.clouds, look)
+    const white = ramp(6.2, 6.9, step)
+    sunDirection(current.height, current.azimuth, towardsSun)
+    scene.fog.color.copy(look.fog).lerp(WHITE, 1 - (1 - white) ** 2.2)
+    scene.fog.density = THREE.MathUtils.lerp(
+      THREE.MathUtils.lerp(0.05, 0.036, look.day),
+      0.62,
+      ramp(6.3, 6.98, step),
+    )
+    air.color.copy(look.air)
+    air.groundColor.copy(look.snow)
+    air.intensity = look.fill
+    sun.color.copy(look.beam)
+    sun.intensity = look.shine * (1 - white)
+    sun.target.position.set(eyeX, 0, -walked - 13)
+    sun.position.copy(sun.target.position).addScaledVector(towardsSun, 45)
+    sun.shadow.autoUpdate = sun.intensity > 0.02
+    const u = sky.material.uniforms
+    u.fogColour.value.copy(scene.fog.color)
+    u.glow.value.copy(look.glow)
+    u.zenith.value.copy(look.zenith)
+    u.beam.value.copy(look.beam)
+    u.sun.value.copy(towardsSun)
+    u.shine.value = look.shine / 3.6
+    u.stars.value = look.stars
+    u.day.value = look.day
+    u.aurora.value = current.aurora
+    u.fade.value = 1 - white
+    u.time.value = seconds * (calm ? 0.3 : 1)
+    sky.position.copy(camera.position)
+
+    torch.position.copy(camera.position).add(scratch.set(0.55, -0.5, 0.1).applyQuaternion(camera.quaternion))
     torch.target.position.copy(camera.position).addScaledVector(aim, 12)
-    torch.intensity = 260 * on * (1 - day)
+    torch.intensity = 260 * on * look.torch * (1 - white)
+    torch.shadow.autoUpdate = torch.intensity > 1
 
-    scene.fog.color.lerpColors(NIGHT, WHITE, 1 - (1 - day) ** 2.2)
-    scene.background.copy(scene.fog.color)
-    scene.fog.density = mix(0.05, 0.62, ramp(0.55, 0.98, walked))
-    glow.position.set(0, 4.5, eye - 58)
-    glow.material.uniforms.fade.value = (1 - day) ** 2
-    snow.material.uniforms.time.value = t * (calm ? 0.35 : 1)
-    snow.material.uniforms.eye.value = eye
-    snow.material.uniforms.torch.value.copy(aim)
-    snow.material.uniforms.fade.value = (0.3 + 0.7 * on) * (1 - day)
-    nameMaterial.opacity = calm ? 1 - day : ramp(1.2, 4.5, name.position.z * -1 + eye)
+    const s = snowfall.material.uniforms
+    s.time.value = seconds * (calm ? 0.3 : 1)
+    s.eye.value.copy(camera.position)
+    s.torch.value.copy(aim)
+    s.beam.value = on * look.torch
+    s.ambient.value = 0.16 + 0.7 * look.day
+    s.amount.value = current.amount
+    s.wind.value = 0.05 + current.wind * 0.018
+    s.fade.value = 1 - white
+
+    nameMaterial.opacity = calm ? (step === 0 ? 1 : 0) : ramp(1.2, 4.5, -name.position.z - walked)
+    nameMaterial.color.lerpColors(PAPER, INK, ramp(0.35, 0.75, look.day))
     name.visible = nameMaterial.opacity > 0.01
-    renderer.render(scene, camera)
-  }
 
-  const dispose = () => {
-    scene.traverse((item) => {
-      item.geometry?.dispose()
-      item.material?.dispose()
-      item.dispose?.()
+    // Places
+    places.forEach((item, i) => {
+      if (!item.object) return
+      const away = Math.abs(walked - item.stand)
+      item.object.visible = away < 45
+      showVideo(item, away < 11)
     })
-    for (const texture of [bark, snowBump, nameMaterial.map]) texture?.dispose()
-    renderer.dispose()
+    if (place.object && place.id !== 'opensound') {
+      const front = scratch.set(0, 1.1, 1.9).applyAxisAngle(camera.up, place.object.rotation.y)
+      glow.position.copy(place.object.position).add(front)
+      glow.intensity = 5 * close * (1 - look.day) * (tall ? 0.6 : 1)
+    } else glow.intensity = 0
+
+    // Keys glint when the torch passes over them.
+    for (const key of keys) {
+      if (!key.object?.visible) continue
+      const near = key.object.position.distanceTo(camera.position) < 13
+      const lit = near ? 1 - ramp(0.02, 0.3, angleTo(key.object.position)) : 0
+      const shine = lit * (0.35 + 0.65 * Math.max(0, Math.sin(seconds * 5)) ** 6)
+      key.object.rotation.z = calm ? 0 : Math.sin(seconds * 1.6 + key.trunk[0]) * 0.07
+      if (key.taken) {
+        key.taken += elapsed / 1000
+        key.object.position.lerp(scratch.copy(camera.position).addScaledVector(aim, 1.1), ease)
+        key.object.rotation.y += elapsed * 0.012
+        key.object.scale.setScalar(0.72 * (1 - ramp(0.5, 0.9, key.taken)))
+        if (key.taken > 0.9) key.object.visible = false
+      }
+      key.object.traverse((item) => {
+        if (item.isMesh) item.material.emissiveIntensity = shine * 0.9
+      })
+    }
+
+    fox?.update(elapsed / 1000, step, camera, (at) => (1 - ramp(0.1, 0.34, angleTo(at))) * look.torch * on)
+    ground.update(renderer)
+    renderer.render(scene, camera)
+    return look.day * (1 - white) + white
   }
 
-  return { render, resize, dispose }
+  const ray = new THREE.Vector3()
+  const pointAt = (x, y) => {
+    ray.set(x, y, 0.5).unproject(camera).sub(camera.position).normalize()
+    return ray
+  }
+  const boxOf = new THREE.Box3()
+  const hit = new THREE.Vector3()
+  /** What is under a point of the screen (-1 to 1): a key, an object, or nothing. */
+  const whatIsAt = (x, y) => {
+    pointAt(x, y)
+    for (const key of keys) {
+      if (!key.object?.visible || key.taken) continue
+      scratch.copy(key.object.position).sub(camera.position)
+      scratch.y -= 0.2
+      if (scratch.length() < 12 && ray.angleTo(scratch) < (small ? 0.075 : 0.045)) return { key }
+    }
+    const line = new THREE.Ray(camera.position, ray)
+    for (const place of places) {
+      if (!place.object || Math.abs(walked - place.stand) > 6) continue
+      if (line.intersectBox(boxOf.setFromObject(place.object), hit)) return { place }
+    }
+    return null
+  }
+
+  return {
+    render,
+    resize,
+    setSky(next) {
+      Object.assign(wanted, next)
+      if (!skyKnown) Object.assign(current, wanted)
+      skyKnown = true
+    },
+    whatIsAt,
+    takeKey(key) {
+      key.taken = 0.001
+      onKey?.(key.id)
+    },
+    /** Draws in the snow under a point of the screen, connected to the last point while the button is held. */
+    drawAt(x, y) {
+      pointAt(x, y)
+      if (ray.y > -0.02) return (pressed = null)
+      let distance = -camera.position.y / ray.y
+      for (let i = 0; i < 3; i++) {
+        hit.copy(camera.position).addScaledVector(ray, distance)
+        distance = (groundHeight(hit.x, hit.z) + drift(hit.x, hit.z) - camera.position.y) / ray.y
+      }
+      if (distance > 16) return (pressed = null)
+      const from = pressed ?? hit
+      const parts = Math.min(30, Math.ceil(Math.hypot(hit.x - from.x, hit.z - from.z) / 0.05))
+      for (let i = 1; i <= Math.max(1, parts); i++) {
+        const t = i / Math.max(1, parts)
+        ground.press(from.x + (hit.x - from.x) * t, from.z + (hit.z - from.z) * t, 0.17, 0.2, 0, 0.9)
+      }
+      pressed = hit.clone()
+      return undefined
+    },
+    liftPen() {
+      pressed = null
+    },
+    dispose() {
+      gone = true
+      for (const place of places) {
+        place.video?.pause()
+        place.video?.removeAttribute('src')
+      }
+      disposeObject(scene)
+      ground.dispose()
+      for (const texture of [bark, snowBump]) texture.dispose()
+      renderer.dispose()
+    },
+  }
 }

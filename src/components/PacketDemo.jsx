@@ -7,9 +7,13 @@ const modes = [
   { id: 'off', label: 'Off' },
 ]
 
-export default function PacketDemo() {
+export default function PacketDemo({ onMode }) {
   const [mode, setMode] = useState('anc')
   const [level, setLevel] = useState(12)
+  const pick = (id) => {
+    setMode(id)
+    onMode(id)
+  }
   const frame = noiseControlFrame(mode, level)
 
   return (
@@ -17,7 +21,7 @@ export default function PacketDemo() {
       <p className="packetIntro">Pick a mode to see the bytes OpenSound sends to the headphones.</p>
       <div className="modes" role="group" aria-label="Noise control mode">
         {modes.map(({ id, label }) => (
-          <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}>
+          <button key={id} type="button" aria-pressed={mode === id} onClick={() => pick(id)}>
             {label}
           </button>
         ))}

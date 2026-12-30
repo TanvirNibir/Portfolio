@@ -3,12 +3,10 @@ import { ArrowRight } from 'lucide-react'
 import Cover from '@/components/Cover'
 import Facts from '@/components/Facts'
 import Forest from '@/components/Forest'
-import Stack from '@/components/Stack'
+import ProjectLink from '@/components/ProjectLink'
 import Statement from '@/components/Statement'
 import { profile, studies } from '@/data/profile'
 import { featured, projects } from '@/data/projects'
-
-const others = projects.filter((project) => !project.featured)
 
 const facts = [
   {
@@ -25,32 +23,31 @@ export default function Home() {
   return (
     <>
       <Forest />
-      <section className="intro">
+      <section className="intro" id="hello">
         <Statement>
           I’m a third-year software engineering student at Metropolia in Finland. I build phone apps in Kotlin
           and web apps in React and Python. Right now I’m looking for an internship.
         </Statement>
       </section>
 
-      <section className="work" aria-label="Featured projects">
-        {featured.map((project, i) => (
-          <article key={project.id}>
-            <Link to={project.caseStudy ?? `/projects#${project.id}`}>
-              <Cover project={project} eager={i === 0} />
-              <h2>{project.name}</h2>
-              <p>{project.line}</p>
-              <span>{project.year}</span>
-            </Link>
-          </article>
-        ))}
-      </section>
-
-      <section className="dark" data-dark="1">
-        <h2 className="statement">Three more, made along the way.</h2>
-        <Stack projects={others} />
-        <Link to="/projects" className="button">
-          See all {projects.length} projects <ArrowRight size={20} />
-        </Link>
+      <section aria-label="Featured projects">
+        <ul className="work">
+          {featured.map((project, i) => (
+            <li key={project.id}>
+              <ProjectLink project={project}>
+                <Cover project={project} eager={i === 0} />
+                <h2>{project.name}</h2>
+                <p>{project.line}</p>
+                <span>{project.year}</span>
+              </ProjectLink>
+            </li>
+          ))}
+        </ul>
+        <p className="workMore">
+          <Link to="/projects" className="button" viewTransition>
+            See all {projects.length} projects <ArrowRight size={20} />
+          </Link>
+        </p>
       </section>
 
       <section className="halfway">

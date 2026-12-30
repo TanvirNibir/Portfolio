@@ -5,7 +5,7 @@ import { pages, siteUrl } from './src/data/pages.js'
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
 function render(html, route) {
-  const { title, description } = pages[route]
+  const { title, description, image = '/preview.jpg' } = pages[route]
   const url = siteUrl + (route === '/' ? '/' : route)
   const tags = [
     ['name', 'description', description],
@@ -14,7 +14,7 @@ function render(html, route) {
     ['property', 'og:title', title],
     ['property', 'og:description', description],
     ['property', 'og:url', url],
-    ['property', 'og:image', `${siteUrl}/preview.jpg`],
+    ['property', 'og:image', siteUrl + image],
     ['property', 'og:image:width', '1200'],
     ['property', 'og:image:height', '630'],
     ['property', 'og:image:alt', 'Tanvir Nibir, Android and full-stack developer'],

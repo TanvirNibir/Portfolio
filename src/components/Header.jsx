@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import SoundToggle from './SoundToggle'
 
 const pages = [
   { name: 'Home', path: '/' },
@@ -13,6 +14,7 @@ export default function Header() {
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
   const [dark, setDark] = useState(pathname === '/')
+  const [clear, setClear] = useState(pathname === '/')
   const [hidden, setHidden] = useState(false)
 
   useEffect(() => setOpen(false), [pathname])
@@ -26,6 +28,8 @@ export default function Header() {
         setHidden(y > last && y > 120)
         last = y
       }
+      const forest = document.querySelector('.forest')
+      setClear(Boolean(forest) && forest.getBoundingClientRect().bottom > window.innerHeight * 0.6)
       setDark(
         [...document.querySelectorAll('[data-dark]')].some((section) => {
           const { top, height } = section.getBoundingClientRect()
@@ -54,18 +58,20 @@ export default function Header() {
       <header
         className="header"
         data-tone={dark || open ? 'dark' : 'light'}
+        data-clear={clear || open || undefined}
         data-hidden={(hidden && !open) || undefined}
       >
-        <Link to="/" className="headerName">
+        <Link to="/" className="headerName" viewTransition>
           Tanvir Nibir
         </Link>
         <nav aria-label="Main">
           {pages.map(({ name, path }) => (
-            <NavLink key={path} to={path} end={path === '/'}>
+            <NavLink key={path} to={path} end={path === '/'} viewTransition>
               {name}
             </NavLink>
           ))}
         </nav>
+        <SoundToggle />
         <button type="button" className="menuButton" aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? 'Close' : 'Menu'}
         </button>
@@ -73,7 +79,7 @@ export default function Header() {
       {open && (
         <nav className="menu" aria-label="Main">
           {pages.map(({ name, path }) => (
-            <NavLink key={path} to={path} end={path === '/'} onClick={() => setOpen(false)}>
+            <NavLink key={path} to={path} end={path === '/'} viewTransition onClick={() => setOpen(false)}>
               {name}
             </NavLink>
           ))}
