@@ -1,0 +1,103 @@
+.formFields {
+  display: grid;
+  gap: 2rem;
+  justify-items: start;
+}
+
+.formFields label {
+  display: grid;
+  width: 100%;
+  color: var(--soft);
+}
+
+.formFields input,
+.formFields textarea {
+  width: 100%;
+  padding: 0.35rem 0 0.7rem;
+  border: 0;
+  border-bottom: 1px solid var(--text);
+  border-radius: 0;
+  background: none;
+  color: var(--text);
+  font-size: clamp(1.4rem, 2.6vw, 2.4rem);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  resize: vertical;
+}
+
+.formFields input:focus,
+.formFields textarea:focus {
+  outline: none;
+  border-color: var(--glow);
+  box-shadow: 0 1px 0 var(--berry);
+}
+
+.formFields .trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+}
+
+.formDone {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.formDone h2 {
+  font-size: var(--big);
+}
+
+/* Contact */
+.contact {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding-inline: var(--edge);
+}
+
+.mailbox {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.mailbox img {
+  width: 100%;
+  filter: brightness(0.7);
+}
+
+/* The flag goes up when the message is sent. */
+.mailbox img + img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s 0.2s;
+}
+
+.mailbox[data-sent] img + img {
+  opacity: 1;
+}
+
+.contactForm {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.contactMail {
+  max-width: 30em;
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+}
+
+@media (max-width: 48rem) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mailbox img {
+    height: 88vw;
+    object-fit: cover;
+    object-position: 50% 32%;
+  }
+}

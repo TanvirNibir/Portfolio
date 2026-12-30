@@ -1,0 +1,124 @@
+:root {
+  color-scheme: dark;
+  --page: #0b1015;
+  --panel: #151c22;
+  --text: #e4e3dd;
+  --soft: #929ca3;
+  --ink: #15181a; /* only on the forest in daylight */
+  --line: rgba(228, 227, 221, 0.17);
+  --berry: #d8391a;
+  --glow: #ff6a45; /* berry, bright enough for text on the dark page */
+  --edge: clamp(1.1rem, 1.7vw, 1.6rem);
+  --big: clamp(2rem, 4.3vw, 4.1rem);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page);
+  scroll-padding-top: 4.5rem;
+}
+
+html[data-menu] {
+  overflow: hidden;
+}
+
+body {
+  color: var(--text);
+  font-family: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+svg,
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--berry);
+  outline-offset: 3px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skipLink {
+  position: fixed;
+  left: -999px;
+  z-index: 30;
+}
+
+.skipLink:focus {
+  left: 1rem;
+  top: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--page);
+}
+
+/* Page changes */
+::selection {
+  background: var(--berry);
+  color: #fff;
+}

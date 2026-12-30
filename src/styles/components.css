@@ -1,0 +1,160 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 0.95rem 1.15rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--berry);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button svg {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.button:hover svg {
+  transform: translateX(0.6rem);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.75rem;
+  font-weight: 600;
+}
+
+.links a:hover {
+  color: var(--glow);
+}
+
+/* Large text whose first line starts at the second column */
+.statement {
+  font-size: var(--big);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  text-indent: 25%;
+  text-wrap: wrap;
+}
+
+/* Project pictures */
+.cover {
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+.cover img {
+  width: 100%;
+  filter: brightness(0.68);
+  transition: filter 0.6s;
+}
+
+a:hover .cover img {
+  filter: brightness(0.9);
+}
+
+.cover.isMain {
+  view-transition-name: cover;
+}
+
+.cover.isMain {
+  border-radius: 0;
+}
+
+.cover.isMain img {
+  height: min(66vw, 92svh);
+  object-fit: cover;
+}
+
+/* Label on the left, content on the right */
+.facts {
+  width: 100%;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--edge);
+  padding-block: 1.1rem 1.4rem;
+  border-top: 1px solid var(--line);
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  line-height: 1.4;
+}
+
+.facts dt {
+  grid-row: 1 / span 9;
+}
+
+.facts dd {
+  grid-column: 2;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 1.5rem 0;
+  padding: clamp(4.5rem, 9vw, 9rem) var(--edge) 0;
+}
+
+.split > h2,
+.split > div > h2 {
+  padding-right: 2rem;
+  font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+}
+
+.pageHead {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  justify-items: start;
+  padding: clamp(8rem, 17vw, 17rem) var(--edge) clamp(3rem, 6vw, 6rem);
+}
+
+.pageHead h1 {
+  margin-left: -0.05em;
+  font-size: clamp(4rem, 15.5vw, 17rem);
+  line-height: 0.84;
+  letter-spacing: -0.065em;
+}
+
+.lead {
+  max-width: 34em;
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.lines li {
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+
+.pageHead + .cover {
+  border-radius: 0;
+}
+
+@media (max-width: 48rem) {
+  .statement {
+    text-indent: 18%;
+  }
+
+  .cover.isMain img {
+    height: 68svh;
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts > div {
+    grid-template-columns: 1fr 1.9fr;
+  }
+}

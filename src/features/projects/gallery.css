@@ -1,0 +1,145 @@
+/* App screenshots are bright white, so they are dimmed for the dark page. */
+.browserFrame img,
+.browserFrame video {
+  filter: brightness(0.82);
+}
+
+/* Things to try */
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+}
+
+.modes button {
+  padding: 0.3rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--soft);
+  font-weight: 600;
+}
+
+.modes button:hover {
+  color: var(--text);
+}
+
+.modes button[aria-pressed='true'] {
+  border-color: var(--glow);
+  color: var(--text);
+}
+
+.gallery {
+  padding: clamp(1.1rem, 2.4vw, 2.2rem);
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+.gallery {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 1fr 3fr;
+  gap: 1rem 0;
+  align-items: start;
+}
+
+.gallery .modes {
+  flex-direction: column;
+  align-items: start;
+}
+
+.browserFrame {
+  position: relative;
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  cursor: zoom-in;
+}
+
+.browserFrame img,
+.browserFrame video {
+  width: 100%;
+  animation: appear 0.4s;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.enlargeIcon {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  box-sizing: content-box;
+  padding: 0.6rem;
+  border-radius: 3px;
+  background: var(--page);
+  color: #fff;
+}
+
+.galleryCaption {
+  grid-column: 1;
+  max-width: 17em;
+}
+
+.lightbox {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--page);
+  max-width: min(94vw, 1440px);
+  max-height: 92vh;
+  overflow: hidden;
+  cursor: zoom-out;
+}
+
+.lightbox::backdrop {
+  background: rgba(11, 16, 21, 0.9);
+}
+
+.lightbox img,
+.lightbox video {
+  width: auto;
+  height: auto;
+  max-width: min(94vw, 1440px);
+  max-height: 92vh;
+}
+
+.lightboxClose {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--page);
+  color: #fff;
+}
+
+@media (max-width: 48rem) {
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .browserFrame,
+  .galleryCaption {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  .gallery .modes {
+    flex-direction: row;
+  }
+}

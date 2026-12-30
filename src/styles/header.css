@@ -1,0 +1,119 @@
+/* Header */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  align-items: center;
+  padding: 1.15rem var(--edge);
+  view-transition-name: header;
+  background: var(--page);
+  font-weight: 500;
+  transition: translate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.header[data-clear] {
+  background: none;
+}
+
+.header[data-tone='light'] {
+  color: var(--ink);
+}
+
+.header[data-hidden] {
+  translate: 0 -100%;
+}
+
+.header:focus-within {
+  translate: none;
+}
+
+.header a {
+  justify-self: start;
+  text-decoration: none;
+}
+
+.headerName {
+  font-weight: 700;
+}
+
+.header nav {
+  display: flex;
+  gap: 1.6rem;
+  justify-self: start;
+}
+
+.header nav a {
+  opacity: 0.62;
+  transition: opacity 0.2s;
+}
+
+.header nav a:hover,
+.header nav a.active {
+  opacity: 1;
+}
+
+.soundToggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  font-weight: 500;
+}
+
+.menuButton {
+  display: none;
+  justify-self: end;
+  padding: 0.6rem;
+  margin: -0.6rem;
+  border: 0;
+  background: none;
+  font-weight: 700;
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: grid;
+  align-content: end;
+  padding: 5rem var(--edge) 2.5rem;
+  background: var(--page);
+  color: var(--text);
+}
+
+.menu a {
+  font-size: min(17vw, 11svh);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+  opacity: 0.55;
+}
+
+.menu a.active {
+  opacity: 1;
+}
+
+::view-transition-group(header) {
+  z-index: 2;
+}
+
+@media (max-width: 48rem) {
+  .header {
+    grid-template-columns: 1fr auto auto;
+    gap: 1.4rem;
+  }
+
+  .header nav,
+  .soundToggle span {
+    display: none;
+  }
+
+  .menuButton {
+    display: block;
+  }
+}

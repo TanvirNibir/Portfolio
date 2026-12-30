@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import LocalTime from './LocalTime'
-import { profile } from '@/data/profile'
+import { profile } from '@/content/profile'
 import PageLink from '@/components/PageLink'
 
 /** Every page ends in the forest again, at sunrise. */

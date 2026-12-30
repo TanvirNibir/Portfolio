@@ -1,15 +1,15 @@
 import { useParams } from 'react-router-dom'
-import CafeteriaDemo from '@/components/CafeteriaDemo'
+import CafeteriaDemo from '@/features/projects/cafeteria/CafeteriaDemo'
 import Cover from '@/components/Cover'
-import HeadphonesDemo from '@/components/HeadphonesDemo'
-import MetroEvalStory from '@/components/MetroEvalStory'
+import HeadphonesDemo from '@/features/projects/opensound/HeadphonesDemo'
+import MetroEvalStory from '@/features/projects/metroeval/MetroEvalStory'
 import PageLink from '@/components/PageLink'
 import Reveal from '@/components/Reveal'
-import ScreenGallery from '@/components/ScreenGallery'
-import Stories from '@/components/Stories'
-import WeCleanDemo from '@/components/WeCleanDemo'
-import { projects } from '@/data/projects'
-import NotFound from './NotFound'
+import ScreenGallery from '@/features/projects/ScreenGallery'
+import Stories from '@/features/projects/Stories'
+import WeCleanDemo from '@/features/projects/weclean/WeCleanDemo'
+import { projects } from '@/content/projects'
+import NotFound from './NotFoundPage'
 
 const demos = { packet: HeadphonesDemo, weclean: WeCleanDemo, cafeteria: CafeteriaDemo }
 

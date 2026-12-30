@@ -1,0 +1,41 @@
+.attacks > p {
+  margin-bottom: 2rem;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+}
+
+.attacks dl > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem var(--edge);
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.attacks dd {
+  font-weight: 600;
+}
+
+/* MetroEval */
+.studyVideo {
+  padding: clamp(4rem, 8vw, 8rem) var(--edge) 0 calc(25% + var(--edge) / 2);
+}
+
+.studyVideo video {
+  width: 100%;
+  border-radius: 4px;
+}
+
+.studyVideo p {
+  margin-top: 0.8rem;
+  color: var(--soft);
+}
+
+@media (max-width: 48rem) {
+  .attacks dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .studyVideo {
+    padding-inline: var(--edge);
+  }
+}

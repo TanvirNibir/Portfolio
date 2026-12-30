@@ -1,6 +1,6 @@
 import Cover from '@/components/Cover'
 import PageLink from '@/components/PageLink'
-import { projects } from '@/data/projects'
+import { projects } from '@/content/projects'
 
 export default function ProjectsPage() {
   return (

@@ -1,0 +1,32 @@
+::view-transition-old(root) {
+  animation: leave 0.3s both;
+}
+
+::view-transition-new(root) {
+  animation: enter 0.45s 0.1s both;
+}
+
+::view-transition-group(cover) {
+  z-index: 1;
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+::view-transition-old(cover),
+::view-transition-new(cover) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+  }
+}

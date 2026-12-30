@@ -1,0 +1,17 @@
+/* All styles, in the order they apply. Colours and sizes are set at the top of base.css. */
+@import './base.css';
+@import './components.css';
+@import './header.css';
+@import '../features/forest/forest.css';
+@import '../features/projects/projects.css';
+@import '../features/projects/gallery.css';
+@import '../features/projects/opensound/opensound.css';
+@import '../features/projects/weclean/weclean.css';
+@import '../features/projects/cafeteria/cafeteria.css';
+@import '../features/projects/metroeval/metroeval.css';
+@import '../features/skills/skills.css';
+@import '../features/contact/contact.css';
+@import './pages.css';
+@import './footer.css';
+@import './transitions.css';
+@import './motion.css';

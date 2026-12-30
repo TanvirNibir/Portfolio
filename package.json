@@ -1,12 +1,30 @@
 {
-  "name": "portfolio-website",
-  "version": "1.0.0",
+  "name": "portfolio",
+  "version": "2.0.0",
   "private": true,
+  "description": "Portfolio of Tanvir Nibir: a walk through a Finnish birch forest, past every project",
+  "author": "Tanvir Nibir <tanvir.nibir@metropolia.fi>",
+  "license": "MIT",
+  "homepage": "https://portfolio-pied-xi-xl1k3y25ca.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TanvirNibir/Portfolio.git"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm run format:check && npm test && npm run build"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^6.0.1",
@@ -14,11 +32,18 @@
     "lucide-react": "^0.344.0",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
-    "react-router-dom": "^7.10.0",
+    "react-router-dom": "^7.18.8",
     "three": "^0.170.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.2.0",
-    "vite": "^5.1.0"
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

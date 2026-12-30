@@ -1,18 +1,18 @@
-import { defineConfig } from 'vite'
+import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
-import path from 'path'
-import pageMeta from './page-meta.js'
-import { fileURLToPath } from 'url'
+import { defineConfig } from 'vitest/config'
+import pageMeta from './config/page-meta.js'
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
-
-// https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react(), pageMeta()],
   resolve: {
-    alias: {
-      '@': path.resolve(__dirname, './src'),
-    },
+    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+  },
+  build: {
+    // three.js is one large package. It is loaded on demand, so it doesn't slow down the first view.
+    chunkSizeWarningLimit: 700,
+  },
+  test: {
+    include: ['tests/unit/**/*.test.js'],
   },
 })
-

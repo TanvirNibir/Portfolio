@@ -1,0 +1,66 @@
+.skills a:hover {
+  color: var(--glow);
+}
+
+/* Skills */
+.skills li {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 0.2rem var(--edge);
+  align-items: baseline;
+  padding-block: 0.8rem 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.skills h3 {
+  font-size: clamp(1.5rem, 3vw, 2.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.skills p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.2rem;
+}
+
+/* Skills: picture next to the cursor */
+.peek {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 5;
+  width: 22rem;
+  aspect-ratio: 900 / 562;
+  overflow: hidden;
+  border-radius: 4px;
+  opacity: 0;
+  scale: 0.85;
+  transition:
+    opacity 0.25s,
+    scale 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.peek[data-on] {
+  opacity: 1;
+  scale: 1;
+}
+
+.peek img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.peek img[data-on] {
+  opacity: 1;
+}
+
+@media (max-width: 48rem) {
+  .skills li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

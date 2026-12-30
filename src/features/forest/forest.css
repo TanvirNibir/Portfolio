@@ -1,0 +1,276 @@
+/* Opening scene */
+.forest {
+  --tone: var(--text);
+  height: calc(var(--steps) * 95vh + 100vh);
+  background: var(--page);
+  color: var(--tone);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.forest[data-light] {
+  --tone: var(--ink);
+}
+
+.forest[data-over='thing'] {
+  cursor: pointer;
+}
+
+.forestView {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  transition: color 0.5s;
+}
+
+.forest canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+
+.forest[data-state='ready'] canvas {
+  opacity: 1;
+}
+
+/* On screen at once, until the scene is ready and draws the name between the trees. */
+.forest h1 {
+  position: absolute;
+  inset: 25% 0 auto;
+  font-size: 15.6vw;
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  text-align: center;
+  transition: opacity 0.7s;
+}
+
+.forest[data-state='ready'] h1 {
+  opacity: 0;
+}
+
+.forest[data-state='failed'] {
+  height: 100svh;
+}
+
+.forest[data-state='failed'] .forestTools {
+  display: none;
+}
+
+.forestFoot {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1.5rem 3rem;
+  padding: 11rem var(--edge) var(--edge);
+  pointer-events: none;
+}
+
+.forest:not([data-light]) .forestFoot {
+  background: linear-gradient(transparent, rgba(11, 16, 21, 0.78));
+}
+
+.forest[data-stop='between'] .forestFoot {
+  background: none;
+}
+
+.forestTools {
+  transition: opacity 0.3s;
+}
+
+.forest[data-out] .forestTools {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.forestIntro,
+.stops {
+  grid-area: 1 / 1;
+}
+
+.forestIntro,
+.stops li {
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 1rem;
+  transition:
+    opacity 0.35s,
+    translate 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.35s;
+}
+
+.forestIntro[data-on],
+.stops li[data-on] {
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+}
+
+.forestIntro[data-on] *,
+.stops li[data-on] *,
+.forestTools * {
+  pointer-events: auto;
+}
+
+.forestIntro {
+  display: grid;
+  gap: 1.25rem;
+  font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.forestActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.stops {
+  display: grid;
+}
+
+.stops li {
+  grid-area: 1 / 1;
+  align-self: end;
+}
+
+.stops h2 {
+  margin-left: -0.05em;
+  max-width: 6.2em;
+  font-size: clamp(3rem, 7vw, 7.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+}
+
+.stops p {
+  margin: 0.8rem 0 1.25rem;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.forestTools {
+  display: grid;
+  justify-items: end;
+  gap: 0.5rem;
+  font-weight: 500;
+  text-align: right;
+}
+
+.forestTools button {
+  padding: 0.15rem 0;
+  border: 0;
+  background: none;
+  font-weight: 500;
+}
+
+.keyCount {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.skies {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 0 1.1rem;
+}
+
+.skies button {
+  opacity: 0.68;
+}
+
+.skies button:hover {
+  opacity: 1;
+}
+
+.skies button[aria-pressed='true'] {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-color: var(--berry);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.forestNews {
+  position: absolute;
+  inset: 5.5rem var(--edge) auto;
+  font-size: clamp(1.3rem, 2.4vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.forest[data-state='failed'] + .intro {
+  margin-top: 0;
+}
+
+.intro {
+  position: relative;
+  margin-top: -42vh;
+  padding: clamp(3rem, 8vw, 7rem) var(--edge) clamp(7rem, 15vw, 15rem);
+}
+
+@media (max-width: 48rem) {
+  .forest h1 {
+    inset: 17% 0 auto;
+    font-size: 27vw;
+    text-align: left;
+    padding-left: 9%;
+  }
+
+  .forest h1 span {
+    display: block;
+  }
+
+  .forestFoot {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+    padding-top: 7rem;
+    padding-bottom: 1.1rem;
+  }
+
+  .forest:not([data-light]):not([data-stop='between']) .forestFoot {
+    background: linear-gradient(transparent, rgba(11, 16, 21, 0.9) 45%);
+  }
+
+  .stops h2 {
+    font-size: 14vw;
+  }
+
+  .stops p {
+    margin: 0.5rem 0 0.9rem;
+  }
+
+  .forestTools {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    justify-content: start;
+    gap: 0.2rem 1.4rem;
+    font-size: 0.95rem;
+    text-align: left;
+  }
+
+  .skies {
+    grid-column: 1 / -1;
+    flex-wrap: nowrap;
+    justify-content: start;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+}

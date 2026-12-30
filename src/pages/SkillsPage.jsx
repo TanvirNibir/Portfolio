@@ -1,6 +1,6 @@
-import SkillPeek from '@/components/SkillPeek'
-import { projects } from '@/data/projects'
-import { skillGroups } from '@/data/skills'
+import SkillPeek from '@/features/skills/SkillPeek'
+import { projects } from '@/content/projects'
+import { skillGroups } from '@/content/skills'
 import PageLink from '@/components/PageLink'
 
 const nameOf = Object.fromEntries(projects.map((p) => [p.id, p.name]))

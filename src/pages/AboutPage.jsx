@@ -1,7 +1,7 @@
 import Facts from '@/components/Facts'
 import Reveal from '@/components/Reveal'
-import { profile, studies } from '@/data/profile'
-import { journey } from '@/data/journey'
+import { profile, studies } from '@/content/profile'
+import { journey } from '@/content/journey'
 import PageLink from '@/components/PageLink'
 
 const education = [

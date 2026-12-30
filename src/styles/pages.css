@@ -1,0 +1,65 @@
+.halfway {
+  padding: clamp(6rem, 12vw, 12rem) var(--edge) 0;
+}
+
+.halfway .facts {
+  width: 75%;
+  margin: clamp(3rem, 7vw, 7rem) 0 0 auto;
+}
+
+/* About */
+.widePhoto img {
+  width: 100%;
+  height: min(74vw, 100svh);
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.prose {
+  display: grid;
+  gap: 1.4rem;
+  max-width: 46rem;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  line-height: 1.42;
+  letter-spacing: -0.012em;
+}
+
+.prose img {
+  margin-top: 3rem;
+  border-radius: 4px;
+}
+
+.journey li {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0 var(--edge);
+  padding-block: 1.1rem 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.journey li > span {
+  color: var(--soft);
+  font-size: 1.1rem;
+}
+
+.journey h3 a {
+  text-decoration-color: var(--line);
+}
+
+.journey a:hover {
+  color: var(--glow);
+}
+
+@media (max-width: 48rem) {
+  .halfway .facts {
+    width: 100%;
+  }
+
+  .widePhoto img {
+    height: auto;
+  }
+
+  .journey li {
+    grid-template-columns: 1fr;
+  }
+}
